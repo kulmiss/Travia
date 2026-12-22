@@ -34,8 +34,8 @@ namespace Travia.Core
 
         void Repair()
         {
-            D.level = Math.Max(0, Math.Min(Journey.Levels, D.level)); D.coins = Math.Max(0, D.coins); D.xp = Math.Max(0, D.xp); D.stars ??= new List<int>(); D.days ??= new List<int>(); D.badges ??= new List<string>(); D.own ??= new List<string>(); D.name ??= "";
-            foreach (var id in new[] { "none", "koofi" }) if (!D.own.Contains(id)) D.own.Add(id); if (!D.own.Contains(D.outfit)) D.outfit = "none"; while (D.stars.Count < D.level) D.stars.Add(1);
+            D.level = Math.Max(0, Math.Min(Journey.Levels, D.level)); D.coins = Math.Max(0, D.coins); D.xp = Math.Max(0, D.xp); D.stars ??= new List<int>(); D.days ??= new List<int>(); D.badges ??= new List<string>(); D.own ??= new List<string>(); D.name ??= ""; D.savers = Math.Max(0, Math.Min(MaxSavers, D.savers)); D.streak = Math.Max(0, D.streak); D.bestStreak = Math.Max(D.bestStreak, D.streak);
+            foreach (var id in new[] { "none", "koofi" }) if (!D.own.Contains(id)) D.own.Add(id); if (!D.own.Contains(D.outfit)) D.outfit = "none"; while (D.stars.Count < D.level) D.stars.Add(1); if (D.stars.Count > Journey.Levels) D.stars.RemoveRange(Journey.Levels, D.stars.Count - Journey.Levels); for (int i = 0; i < D.stars.Count; i++) D.stars[i] = Math.Max(0, Math.Min(3, D.stars[i]));
         }
 
         // ---------- points and player level ----------
@@ -48,6 +48,7 @@ namespace Travia.Core
         // ---------- end of a round ----------
         public RoundResult Finish(Session s, int today)
         {
+            if (s.Mode == Mode.Daily && s.Day > 0) today = s.Day; // begun before midnight, finished after it: it belongs to the day it began
             var r = new RoundResult { Mode = s.Mode, Level = s.Level, Score = s.Score, Total = s.Index, Xp = s.Score * XpRight, Won = !s.Lost, Stars = s.Stars }; D.right += s.Score; if (s.Mode == Mode.Guide) { r.LevelUp = AddXp(r.Xp); return r; } D.played++;
             switch (s.Mode)
             {
@@ -82,6 +83,6 @@ namespace Travia.Core
 
         /// <summary>Badges that were reached since the last call.</summary>
         public List<Badge> NewBadges() { var l = new List<Badge>(); foreach (var b in Badges) if (!D.badges.Contains(b.Id) && b.Now(D) >= b.Goal) { D.badges.Add(b.Id); l.Add(b); } return l; }
-        public static string CleanName(string s) { s = (s ?? "").Trim(); var b = new System.Text.StringBuilder(); foreach (char c in s) if (!char.IsControl(c) && c != '<' && c != '>') b.Append(c); s = b.ToString(); return s.Length > 14 ? s.Substring(0, 14).Trim() : s; }
+        public static string CleanName(string s) { s = (s ?? "").Trim(); var b = new System.Text.StringBuilder(); foreach (char c in s) if (!char.IsControl(c) && c != '<' && c != '>') b.Append(c); s = b.ToString(); if (s.Length > 14) s = s.Substring(0, char.IsHighSurrogate(s[13]) ? 13 : 14).Trim(); return s; }
     }
 }

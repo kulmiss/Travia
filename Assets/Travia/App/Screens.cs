@@ -14,7 +14,7 @@ namespace Travia
     public sealed class Screens
     {
         readonly App _app; readonly VisualElement _root, _ui, _over, _safe; readonly Label _toast; Progress P => _app.P; PlayerData D => _app.P.D; World W => _app.World;
-        public string Now { get; private set; } = ""; public Session S { get; private set; } RoundResult _last; string _trying; int _walkFrom = -1, _shownRegion = -1, _run; float _nextIn = -1; readonly Queue<Badge> _badges = new Queue<Badge>(); VisualElement _panel, _head; Clock _clock; VisualElement _regionTag; Vector2 _finger; int _fingerId = -1; float _moved, _fingerTime; float _top, _bottom; Action _back;
+        public string Now { get; private set; } = ""; public Session S { get; private set; } RoundResult _last; string _trying; int _walkFrom = -1, _shownRegion = -1, _dayShown; float _nextIn = -1; readonly Queue<Badge> _badges = new Queue<Badge>(); VisualElement _panel, _head; Clock _clock; VisualElement _regionTag; Vector2 _finger; int _fingerId = -1; float _moved, _fingerTime; float _top, _bottom; Action _back;
 
         public Screens(App app, VisualElement root)
         {
@@ -22,21 +22,23 @@ namespace Travia
             var touch = new VisualElement { name = "touch" }; touch.AddToClassList("fill"); root.Add(touch); _safe = Box("safe"); root.Add(_safe); _ui = Box("ui"); root.Add(_ui); _over = Box("fill"); root.Add(_over); _toast = Text("", "toast"); root.Add(_toast);
             touch.RegisterCallback<PointerDownEvent>(e => { if (_fingerId >= 0) return; _fingerId = e.pointerId; touch.CapturePointer(e.pointerId); _finger = e.position; _moved = 0; _fingerTime = Time.unscaledTime; W.Drag(true); });
             touch.RegisterCallback<PointerMoveEvent>(e => { if (e.pointerId != _fingerId) return; var d = (Vector2)e.position - _finger; _finger = e.position; _moved += d.magnitude; float h = _root.layout.height, t = Time.unscaledTime; W.Pull(d.x / h, d.y / h, t - _fingerTime); _fingerTime = t; });
-            touch.RegisterCallback<PointerUpEvent>(e => { if (e.pointerId != _fingerId) return; Let(touch); if (_moved < 12) Touched(e.position); }); touch.RegisterCallback<PointerCancelEvent>(e => Let(touch)); touch.RegisterCallback<WheelEvent>(e => W.Pull(0, -e.delta.y * .02f, 0)); root.RegisterCallback<GeometryChangedEvent>(e => { Margins(); Settle(true); });
+            touch.RegisterCallback<PointerUpEvent>(e => { if (e.pointerId != _fingerId) return; Let(touch); if (_moved < 12) Touched(e.position); }); touch.RegisterCallback<PointerCancelEvent>(e => Let(touch)); touch.RegisterCallback<PointerCaptureOutEvent>(e => Let(touch));
+            // A quick double tap must not press a button of the next screen.
+            root.RegisterCallback<PointerDownEvent>(e => { if (Time.unscaledTime - _shownAt < .25f) e.StopImmediatePropagation(); }, TrickleDown.TrickleDown); touch.RegisterCallback<WheelEvent>(e => W.Pull(0, -e.delta.y * .02f, 0)); root.RegisterCallback<GeometryChangedEvent>(e => { Margins(); Settle(true); });
         }
-        void Let(VisualElement touch) { if (_fingerId < 0) return; int id = _fingerId; _fingerId = -1; if (touch.HasPointerCapture(id)) touch.ReleasePointer(id); W.Drag(false); }
+        void Let(VisualElement touch) { if (_fingerId < 0) return; int id = _fingerId; _fingerId = -1; if (touch.HasPointerCapture(id)) touch.ReleasePointer(id); W.Drag(false, Time.unscaledTime - _fingerTime > .08f); } float _shownAt = -9; Rect _safeArea;
         void Touched(Vector2 at) { if (W.OnMap) { int i = W.Pick(new Vector2(at.x / _root.layout.width, 1 - at.y / _root.layout.height)); if (i >= 0) OpenLevel(i); } else if (Now != "quiz" && W.Camel.Root.gameObject.activeSelf) W.Camel.Act(Mood.Cheer); }
         /// <summary>Keeps everything clear of the camera hole and the edges of the phone, and not too wide on tablets.</summary>
         void Margins()
         {
-            float h = _root.layout.height, w = _root.layout.width; if (!(h > 0) || Screen.height < 1) return; var s = Screen.safeArea; _top = (Screen.height - s.yMax) / Screen.height * h; _bottom = s.yMin / Screen.height * h; if (Application.isEditor) _top = _bottom = 0; _ui.style.top = _top; _ui.style.bottom = _bottom; _over.style.paddingBottom = 0; _toast.style.top = _top + 74; float side = Mathf.Max(0, (w - 520) / 2); _ui.style.left = _ui.style.right = side; _over.style.left = _over.style.right = 0;
+            float h = _root.layout.height, w = _root.layout.width; if (!(h > 0) || Screen.height < 1) return; var s = _safeArea = Screen.safeArea; _top = (Screen.height - s.yMax) / Screen.height * h; _bottom = s.yMin / Screen.height * h; if (Application.isEditor) _top = _bottom = 0; _ui.style.top = _top; _ui.style.bottom = _bottom; _over.style.paddingBottom = 0; _toast.style.top = _top + 74; float side = Mathf.Max(0, (w - 520) / 2); _ui.style.left = _ui.style.right = side; _over.style.left = _over.style.right = 0;
         }
 
         // ---------- moving between screens ----------
         public void Start() { if (D.started) Map(); else Splash(); }
         void Show(string name, bool music = true)
         {
-            Now = name; _run++; _toast.RemoveFromClassList("on"); _nextIn = -1; _ui.Clear(); _panel = null; _head = null; _clock = null; _regionTag = null; _back = null; Close(); if (name != "shop" && _trying != null) { _trying = null; W.Camel.Dress(D.outfit); } bool calm = name == "quiz"; _app.Sound.Music("music", calm ? .16f : .32f);
+            Now = name; _shownAt = Time.unscaledTime; _toast.EnableInClassList("side", name == "quiz"); _toast.RemoveFromClassList("on"); _nextIn = -1; _ui.Clear(); _panel = null; _head = null; _clock = null; _regionTag = null; _back = null; Close(); if (name != "shop" && _trying != null) { _trying = null; W.Camel.Dress(D.outfit); } bool calm = name == "quiz"; _app.Sound.Music("music", calm ? .16f : .32f);
         }
         VisualElement Panel(params VisualElement[] kids) { var p = Box("panel", kids); p.style.paddingBottom = 20; if (_panel == null) { _panel = p; p.RegisterCallback<GeometryChangedEvent>(e => Settle(Now != "quiz")); } _safe.style.height = _bottom + 1; return p; }
         void Rise(VisualElement e) { e.AddToClassList("rise"); e.schedule.Execute(() => e.RemoveFromClassList("rise")).StartingIn(16); }
@@ -66,7 +68,7 @@ namespace Travia
 
         // ---------- first start ----------
         public void Splash() { Show("splash"); W.ShowStage(new StageView { Focus = .56f, Size = .42f, Turn = -.4f, Mood = Mood.Wave }); _ui.Add(Text(T("app.name"), "logo")); _ui.Add(Gap()); _ui.Add(Main(T("splash.start"), Hello, null, "play")); }
-        public void Hello() { Show("hello"); W.ShowStage(new StageView { Focus = .56f, Size = .4f, Turn = -.45f, Mood = Mood.Wave }); _ui.Add(Gap(.35f)); _ui.Add(Text(T("guide.hello"), "say")); _ui.Add(Gap()); _ui.Add(Main(T("guide.start"), () => Play(Mode.Guide))); }
+        public void Hello() { Show("hello"); _back = Splash; W.ShowStage(new StageView { Focus = .56f, Size = .4f, Turn = -.45f, Mood = Mood.Wave }); _ui.Add(Gap(.35f)); _ui.Add(Text(T("guide.hello"), "say")); _ui.Add(Gap()); _ui.Add(Main(T("guide.start"), () => Play(Mode.Guide))); }
         public void Name()
         {
             Show("name"); W.ShowStage(new StageView { Focus = .36f, Size = .38f, Mood = Mood.Cheer }); var f = Field(); _ui.Add(Gap()); _ui.Add(Panel(Text(T("name.title"), "q"), f, Main(T("name.start"), () => { D.name = Named(f); D.started = true; _app.Save(); Phone.AskForReminders(D); Phone.Remind(D, App.Today); Map(); })));
@@ -76,14 +78,14 @@ namespace Travia
         // ---------- journey ----------
         public void Map()
         {
-            Show("map"); if (_badges.Count > 0) { NewBadge(_badges.Dequeue()); return; } W.ShowMap(D.level, D.stars, _walkFrom); _walkFrom = -1; _shownRegion = -1; int l = P.Current;
+            Show("map"); _dayShown = App.Today; if (_badges.Count > 0) { NewBadge(_badges.Dequeue()); return; } W.ShowMap(D.level, D.stars, _walkFrom); _walkFrom = -1; _shownRegion = -1; int l = P.Current;
             _ui.Add(Box("row", Chip("fire", D.streak, "fire"), Chip("coin", D.coins, "coin"), Gap(), Round("gear", () => Options(Map)))); _ui.Add(_regionTag = Box("region", Text("", "a"), Text("", "b")));
             var m = Box("modes"); m.Add(ModeButton("m0", "bolt", T("rush.short"), Rush)); var day = ModeButton("m1", "day", T("daily.short"), Daily); if (!P.DoneToday(App.Today)) day.Add(Box("dot")); m.Add(day); m.Add(ModeButton("m2", "inf", T("endless.short"), Endless)); _ui.Add(m); _ui.Add(Gap()); _ui.Add(Main(T("common.level", l + 1), () => OpenLevel(l), null, "play")); _ui.Add(Nav("map")); Settle(true);
         }
         Button ModeButton(string css, string icon, string text, Action a) => Tap("mode " + css, () => { Click(); a(); }, new Icon(icon, 28), Text(text));
         void OpenLevel(int i)
         {
-            if (W.Walking) return; if (i > D.level) { _app.Sound.Play("wrong", .4f); Toast(T("level.locked", D.level + 1)); return; } Click(); var r = Journey.RegionOf(i);
+            if (i > D.level) { _app.Sound.Play("wrong", .4f); Toast(T("level.locked", D.level + 1)); return; } Click(); var r = Journey.RegionOf(i);
             Sheet(Box("md", new Icon(r.Icon, 38)), Text(T("common.level", i + 1), "h1"), Text(T(r.Key) + " · " + T("subject." + (int)r.Subject), "p sub"), Trio((Journey.PerLevel, T("level.questions")), (Session.MaxHearts, T("level.hearts")), ((int)Session.PerQuestion, T("level.seconds"))), Main(T("common.play"), () => Play(Mode.Level, i), null, "play"));
         }
         VisualElement Trio(params (object v, string k)[] a) { var t = Box("trio"); foreach (var (v, k) in a) t.Add(Box("cell", Text(v.ToString(), "v"), Text(k, "k"))); return t; }
@@ -123,7 +125,7 @@ namespace Travia
         {
             for (int i = 0; i < _answers.childCount; i++) { var b = _answers[i]; b.pickingMode = PickingMode.Ignore; if (i == S.RightIndex) { b.AddToClassList("ok"); Mark(b, "ok"); } else if (i == S.Picked) { b.AddToClassList("no"); Mark(b, "x"); Shake(b); } else if (!S.Gone.Contains(i)) b.AddToClassList("dim"); }
             if (_pips != null) { var p = _pips[S.Index]; p.RemoveFromClassList("c"); p.AddToClassList(ok ? "y" : "n"); } if (_score != null) _score.text = S.Score.ToString();
-            if (ok) { W.Camel.Act(Mood.Cheer); W.Sparkle(); _app.Sound.Play("correct"); Phone.Buzz(D, false); Fly("+" + Progress.XpRight + " XP"); } else { W.Camel.Act(Mood.Sad); _app.Sound.Play("wrong"); Phone.Buzz(D, true); if (_hearts != null && S.Hearts < _hearts.childCount) _hearts[S.Hearts].AddToClassList("off"); }
+            if (ok) { W.Camel.Act(Mood.Cheer); W.Sparkle(); _app.Sound.Play("correct"); Phone.Buzz(D, false); if (S.Mode != Mode.Daily || !P.DoneToday(S.Day)) Fly("+" + Progress.XpRight + " XP"); } else { W.Camel.Act(Mood.Sad); _app.Sound.Play("wrong"); Phone.Buzz(D, true); if (_hearts != null && S.Hearts < _hearts.childCount) _hearts[S.Hearts].AddToClassList("off"); }
             if (S.Mode == Mode.Rush) { _nextIn = ok ? .65f : 1.2f; return; }
             _foot.Clear(); _foot.Add(Text(ok ? T("quiz.right") : S.Picked < 0 ? T("quiz.timeout") : T("quiz.wrong"), "res " + (ok ? "good" : "bad"))); _foot.Add(Main(T("common.continue"), Next));
         }
@@ -131,9 +133,15 @@ namespace Travia
         static void Shake(VisualElement b) { int n = 0; b.schedule.Execute(() => { n++; b.style.translate = n > 6 ? new StyleTranslate(StyleKeyword.Null) : new Translate(n % 2 == 0 ? 6 : -6, 0); }).Every(55).Until(() => n > 6); }
         void Fly(string s) { var l = Text(s, "fly"); _root.Add(l); l.schedule.Execute(() => l.AddToClassList("go")).StartingIn(30); l.schedule.Execute(() => l.RemoveFromHierarchy()).StartingIn(1000); }
         void Next() { if (S == null || !S.Locked) return; S.Next(); if (S.Finished) Finish(); else Quiz(); }
-        void Quit() { if (S == null || S.Finished) return; if (S.Mode == Mode.Guide) { S = null; Splash(); return; } Sheet(Text(T("quiz.quit"), "h1"), Text(T("quiz.quit.info"), "p sub"), Main(T("quiz.stay"), Close), Main(T("quiz.leave"), () => { S = null; Map(); }, "w")); }
+        void Quit() { if (S == null || S.Finished) return; if (S.Mode == Mode.Guide) { S = null; Splash(); return; } bool counts = S.Mode == Mode.Endless || S.Mode == Mode.Rush; Sheet(Text(T("quiz.quit"), "h1"), Text(T(counts ? "quiz.stop.info" : "quiz.quit.info"), "p sub"), Main(T("quiz.stay"), Close), Main(T("quiz.leave"), () => { if (counts && S != null && S.Score > 0) { S.Stop(); Finish(); return; } S = null; Map(); }, "w")); _over[0].AddToClassList("dark"); /* the clock stands still, so the question is hidden */ }
+        /// <summary>The player comes back to the app, perhaps on another day.</summary>
+        public void Returned()
+        {
+            if (Now == "quiz" && S != null && !S.Finished && S.Mode == Mode.Daily) return; int today = App.Today, saved = P.CheckStreak(today); _app.Save(); Phone.Remind(D, today); if (Now == "map" && !HasSheet && _dayShown != today) Map(); if (saved > 0) Toast(T("streak.saved"));
+        }
         public void Tick(float dt)
         {
+            if (Screen.safeArea != _safeArea) { Margins(); Settle(true); }
             if (Now == "map" && _regionTag != null) { var r = Journey.RegionOf(W.At); if (r.Index != _shownRegion) { _shownRegion = r.Index; ((Label)_regionTag[0]).text = T(r.Key); ((Label)_regionTag[1]).text = T("subject." + (int)r.Subject); } }
             if (Now != "quiz" || S == null || S.Finished || HasSheet) return; bool ended = S.Tick(dt); if (_clock != null && _clock.Show(S.Left, S.Max) && !S.Locked) _app.Sound.Play("tap", .35f, 1.5f); if (ended) { if (S.Finished) Finish(); else Answered(false); return; } if (_nextIn > 0 && (_nextIn -= dt) <= 0) Next();
         }
@@ -141,7 +149,7 @@ namespace Travia
         // ---------- results ----------
         void Finish()
         {
-            int today = App.Today; _last = P.Finish(S, today); foreach (var b in P.NewBadges()) _badges.Enqueue(b); _app.Save(); if (S.Mode == Mode.Guide) { Name(); return; } if (S.Mode == Mode.Daily) Phone.Remind(D, today); if (S.Mode == Mode.Level) { if (!_last.Won) { Over(); return; } if (_last.NewLevel) _walkFrom = S.Level; Done(); } else Tally();
+            int today = App.Today; _last = P.Finish(S, today); P.CheckStreak(today); foreach (var b in P.NewBadges()) _badges.Enqueue(b); _app.Save(); if (S.Mode == Mode.Guide) { Name(); return; } if (S.Mode == Mode.Daily) Phone.Remind(D, today); if (S.Mode == Mode.Level) { if (_last.NewLevel) _walkFrom = S.Level; if (_last.Won) Done(); else Over(); } else Tally();
             if (_last.LevelUp) _root.schedule.Execute(() => Toast(T("done.levelup", Progress.PlayerLevel(D.xp).level, Progress.CoinsLevelUp))).StartingIn(1200);
         }
         VisualElement XpBar() { var (l, into, need) = Progress.PlayerLevel(D.xp); var fill = Box("in"); fill.style.width = Length.Percent(0); fill.schedule.Execute(() => fill.style.width = Length.Percent(100f * into / need)).StartingIn(60); return Box(null, Box("xp", Text(T("player.level", l)), Text(T("player.xp", into, need), "sub")), Box("bar", fill)); }
@@ -161,12 +169,13 @@ namespace Travia
         void ShareScreen()
         {
             Show("share"); W.ShowStage(new StageView { Focus = .45f, Size = .3f, Region = Journey.RegionOf(_last.Level).Index, Turn = -.4f }); _ui.Add(Head(T("share.title"), Map)); var stars = Box("row"); for (int i = 0; i < 3; i++) stars.Add(new Icon("star", 26, i < _last.Stars ? "coin" : "off7"));
-            var shot = Box("shot", Text(T("app.name"), "t"), Gap(), Box("c", Text(_last.Score + "/" + _last.Total, "s"), stars, Text(D.name + " · " + T("common.level", _last.Level + 1), "p"))); _ui.Add(shot); float w = Mathf.Min(_ui.layout.width - 60, (_ui.layout.height - 220) * .72f); if (!(w > 100)) w = 300; shot.style.width = w; shot.style.height = w / .72f; _ui.Add(Gap()); _ui.Add(Main(T("done.share"), () => _app.StartCoroutine(Send(shot)), null, "share"));
+            var shot = Box("shot", Text(T("app.name"), "t"), Gap(), Box("c", Text(_last.Score + "/" + _last.Total, "s"), stars, Text(D.name + " · " + T("common.level", _last.Level + 1), "p"))); _ui.Add(shot); float w = Mathf.Min(_ui.layout.width - 60, (_ui.layout.height - 220) * .72f); if (!(w > 100)) w = 300; shot.style.width = w; shot.style.height = w / .72f; _ui.Add(Gap()); _ui.Add(Main(T("done.share"), () => { if (!_sending) _app.StartCoroutine(Send(shot)); }, null, "share"));
             shot.RegisterCallback<GeometryChangedEvent>(e => { float h = _root.layout.height; var r = shot.worldBound; W.Fit((r.yMin + 70 + r.yMax - 130) / 2 / h, (r.height - 220) / h * .92f, true); });
         }
+        bool _sending;
         IEnumerator Send(VisualElement shot)
         {
-            yield return new WaitForEndOfFrame(); var full = ScreenCapture.CaptureScreenshotAsTexture(); var r = shot.worldBound; float kx = full.width / _root.layout.width, ky = full.height / _root.layout.height; int x = Mathf.RoundToInt((r.x + 5) * kx), w = Mathf.RoundToInt((r.width - 10) * kx), h = Mathf.RoundToInt((r.height - 10) * ky), y = full.height - Mathf.RoundToInt((r.y + 5) * ky) - h; x = Mathf.Clamp(x, 0, full.width - 1); y = Mathf.Clamp(y, 0, full.height - 1); w = Mathf.Min(w, full.width - x); h = Mathf.Min(h, full.height - y);
+            _sending = true; yield return new WaitForSecondsRealtime(.12f); yield return new WaitForEndOfFrame(); _sending = false; if (shot.panel == null) yield break; var full = ScreenCapture.CaptureScreenshotAsTexture(); var r = shot.worldBound; float kx = full.width / _root.layout.width, ky = full.height / _root.layout.height; int x = Mathf.RoundToInt((r.x + 5) * kx), w = Mathf.RoundToInt((r.width - 10) * kx), h = Mathf.RoundToInt((r.height - 10) * ky), y = full.height - Mathf.RoundToInt((r.y + 5) * ky) - h; x = Mathf.Clamp(x, 0, full.width - 1); y = Mathf.Clamp(y, 0, full.height - 1); w = Mathf.Min(w, full.width - x); h = Mathf.Min(h, full.height - y);
             var cut = new Texture2D(w, h, TextureFormat.RGB24, false); cut.SetPixels(full.GetPixels(x, y, w, h)); cut.Apply(); byte[] png = cut.EncodeToPNG(); UnityEngine.Object.Destroy(full); UnityEngine.Object.Destroy(cut); Phone.Share(png, T("share.text"));
         }
 
@@ -192,7 +201,7 @@ namespace Travia
         void OneBadge(Badge b) { int have = b.Now(D); var fill = Box("in"); fill.style.width = Length.Percent(100f * have / b.Goal); var bar = Box("bar", fill); bar.style.marginTop = 12; Sheet(Box("md" + (D.badges.Contains(b.Id) ? "" : " off"), new Icon(b.Icon, 38)), Text(T(b.Key), "h1"), Text(T(b.Key + ".info"), "p"), bar, Text(have + " / " + b.Goal, "p sub"), Main(T("common.close"), Close, "w")); }
         public void Profile()
         {
-            Show("profile"); W.ShowStage(new StageView { Focus = .2f, Size = .23f, Region = 3, Turn = -.3f, Mood = Mood.Wave }); _back = Map; var tag = Text(T("nav.profile"), "tag"); tag.style.marginLeft = 0; _ui.Add(Box("row", tag, Gap(), Round("gear", () => Options(Profile)))); _ui.Add(Space(23)); var list = List(); var name = Text(D.name, "h1 grow"); name.style.unityTextAlign = TextAnchor.MiddleLeft; list.Add(Box("row", name, Tap("chip last", Rename, Text(T("common.change"))).Pad(8))); list.Add(XpBar());
+            Show("profile"); W.ShowStage(new StageView { Focus = .2f, Size = .23f, Region = 3, Turn = -.3f, Mood = Mood.Wave }); _back = Map; var tag = Text(T("nav.profile"), "tag"); tag.style.marginLeft = 0; _ui.Add(Box("row", tag, Gap(), Round("gear", () => Options(Profile)))); _ui.Add(Space(23)); var list = List(); var name = Text(D.name, "h1 grow"); name.style.unityTextAlign = TextAnchor.MiddleLeft; if (D.name.Length > 9) name.style.fontSize = 20; list.Add(Box("row", name, Tap("chip last", Rename, Text(T("common.change"))).Pad(8))); list.Add(XpBar());
             var week = Box("week"); int today = App.Today, wd = ((int)App.Clock().DayOfWeek + 1) % 7; for (int i = 0; i < 7; i++) week.Add(Box("wd", new Icon("fire", 32, D.days.Contains(today - wd + i) ? "fire" : "off7"), Text(T("day." + i)))); list.Add(Box("streak", Box("row", new Icon("fire", 36, "fire"), Box("grow", Text(T("streak.row", D.streak), "p x8 left"), Text(T("streak.savers", D.savers), "sub")).Pad(10)), week));
             list.Add(Trio((D.level, T("profile.levels")), (D.right, T("profile.right")), (P.TotalStars, T("profile.stars")), (D.bestRush, T("rush.title")), (D.bestEndless, T("endless.title")), (D.badges.Count, T("profile.badges")))); _ui.Add(list); var n = Nav("profile"); n.AddToClassList("flat"); _ui.Add(n); Settle(true);
         }

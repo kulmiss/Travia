@@ -74,6 +74,30 @@ namespace Travia.Tests
 
         // ---------- days in a row ----------
         static void Day(Progress p, int day) { var s = new Session(Mode.Daily, Bank(), 5, 0, day); while (!s.Finished) Right(s); p.Finish(s, day); }
+        [Test] public void ADailyQuizPlayedOverMidnightCountsForItsOwnDay()
+        {
+            var p = new Progress(new PlayerData()); Day(p, 10); var s = new Session(Mode.Daily, Bank(), 1, 0, 11); while (!s.Finished) Right(s); p.Finish(s, 12); p.CheckStreak(12); Assert.AreEqual(2, p.D.streak); Assert.AreEqual(11, p.D.lastDay); Assert.IsFalse(p.DoneToday(12));
+        }
+        [Test] public void StoppingEndlessKeepsTheRecord() { var s = new Session(Mode.Endless, Bank(), 5); for (int i = 0; i < 4; i++) Right(s); s.Stop(); Assert.IsTrue(s.Finished); var p = new Progress(new PlayerData()); Assert.IsTrue(p.Finish(s, 1).Record); Assert.AreEqual(4, p.D.bestEndless); var l = new Session(Mode.Level, Bank(), 5); l.Stop(); Assert.IsFalse(l.Finished); }
+        [Test] public void SmallLettersInTrueOrFalseAreFine() { var b = QuestionBank.Read("== Islaam ==\n* A\n+ been\n- RUN"); Assert.IsEmpty(b.Problems); Assert.IsTrue(b.All[0].TrueFalse); Assert.AreEqual("Been", b.All[0].Right); }
+        [Test] public void OddNumbersInASaveAreRepaired() { var p = new Progress(new PlayerData { level = 2, savers = 99, streak = -4, stars = new List<int> { 9, -3 } }); Assert.AreEqual(Progress.MaxSavers, p.D.savers); Assert.AreEqual(0, p.D.streak); CollectionAssert.AreEqual(new[] { 3, 0 }, p.D.stars); }
+        [Test] public void ALongNameWithAnEmojiIsNotCutInHalf() { string n = Progress.CleanName("abcdefghijklm\U0001F42A"); Assert.AreEqual("abcdefghijklm", n); }
+        /// <summary>Thousands of random moves in all modes: the numbers must always make sense.</summary>
+        [Test] public void RandomPlayNeverBreaksTheRules()
+        {
+            var r = new Random(3); var bank = Bank(); for (int run = 0; run < 40; run++)
+            {
+                var p = new Progress(new PlayerData()); int day = 1; for (int round = 0; round < 60; round++)
+                {
+                    day += r.Next(3); p.CheckStreak(day); var mode = (Mode)r.Next(4); var s = new Session(mode, bank, r.Next(), r.Next(p.Current + 1), day); int guard = 0, coins; while (!s.Finished && guard++ < 400)
+                    {
+                        int k = r.Next(10); if (k == 0) s.Tick((float)r.NextDouble() * 30); else if (k == 1) { coins = p.D.coins; var h = (Helper)r.Next(3); bool used = p.Use(s, h); Assert.AreEqual(coins - (used ? Session.Price(h) : 0), p.D.coins); } else if (k < 7) s.Answer(r.Next(3) > 0 ? s.RightIndex : r.Next(s.Shown.Length)); else s.Next(); if (guard > 300) s.Stop();
+                        Assert.That(s.Left >= 0 && s.Hearts >= 0 && s.Hearts <= 3 && s.Score <= s.Log.Count && !s.Gone.Contains(s.RightIndex)); if (s.Total > 0) Assert.LessOrEqual(s.Index, s.Total);
+                    }
+                    if (!s.Finished) continue; int was = p.D.coins, xp = p.D.xp, level = p.D.level; var e = p.Finish(s, day); Assert.That(p.D.coins >= was && p.D.xp >= xp && p.D.level - level <= 1 && p.D.level <= 30 && p.D.stars.All(x => x >= 0 && x <= 3) && p.D.streak <= p.D.bestStreak); foreach (var b in p.NewBadges()) Assert.IsNotEmpty(b.Id); Assert.IsEmpty(p.NewBadges());
+                }
+            }
+        }
         [Test] public void DaysInARowCount() { var p = new Progress(new PlayerData { coins = 0 }); Day(p, 10); Day(p, 11); Assert.AreEqual(2, p.D.streak); Assert.IsTrue(p.DoneToday(11)); int c = p.D.coins; Day(p, 11); Assert.AreEqual(2, p.D.streak); Assert.AreEqual(c, p.D.coins); }
         [Test] public void AMissedDayEndsTheRow() { var p = new Progress(new PlayerData()); Day(p, 10); Assert.AreEqual(0, p.CheckStreak(11)); Assert.AreEqual(1, p.D.streak); p.CheckStreak(12); Assert.AreEqual(0, p.D.streak); Day(p, 12); Assert.AreEqual(1, p.D.streak); }
         [Test] public void ASaverKeepsTheRow() { var p = new Progress(new PlayerData { savers = 1 }); Day(p, 10); Assert.AreEqual(1, p.CheckStreak(12)); Assert.AreEqual(0, p.CheckStreak(12)); Day(p, 12); Assert.AreEqual(2, p.D.streak); Assert.AreEqual(0, p.D.savers); }

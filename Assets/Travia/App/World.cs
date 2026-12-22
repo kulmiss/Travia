@@ -161,7 +161,7 @@ namespace Travia
         /// <summary>A small burst for a right answer.</summary>
         public void Sparkle() { if (OnMap) return; Party(); _partyEnd = _time - 4.4f; for (int i = 0; i < Bits; i++) if (i % 3 != 0) _bits[i].P.y = -50; else _bits[i].V *= .7f; }
 
-        public void Drag(bool on) { _drag = on; if (on) _speed = 0; }
+        public void Drag(bool on, bool rested = false) { _drag = on; if (on || rested) _speed = 0; }
         /// <summary>Moves with the finger. Distances are parts of the screen height, seconds since the last move.</summary>
         public void Pull(float dx, float dy, float dt) { if (OnMap) { if (_walk != null) return; _scroll += dy * 15; if (dt > 0) _speed = Mathf.Lerp(_speed, dy * 15 / dt, .5f); } else _spin -= dx * 9; }
         /// <summary>The level button at a point (0 to 1 from the bottom left), or -1.</summary>

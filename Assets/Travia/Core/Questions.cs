@@ -48,9 +48,10 @@ namespace Travia.Core
             }
             return b;
 
+            string YesNo(string s) => string.Equals(s, Yes, StringComparison.OrdinalIgnoreCase) ? Yes : string.Equals(s, No, StringComparison.OrdinalIgnoreCase) ? No : s;
             void Close()
             {
-                if (q == null) return; string bad = null; bool tf = wrong.Count == 1 && ((right == Yes && wrong[0] == No) || (right == No && wrong[0] == Yes));
+                if (q == null) return; string bad = null; if (wrong.Count == 1) { right = YesNo(right); wrong[0] = YesNo(wrong[0]); } bool tf = wrong.Count == 1 && ((right == Yes && wrong[0] == No) || (right == No && wrong[0] == Yes));
                 if (string.IsNullOrEmpty(q.Text)) bad = "the question is empty or has two right answers"; else if (subject == null) bad = "it stands before the first subject"; else if (string.IsNullOrEmpty(right)) bad = "the right answer (+) is missing";
                 else if (!tf && wrong.Count != 3) bad = "it needs three wrong answers (-), or + Run / - Been"; else if (wrong.Exists(string.IsNullOrEmpty)) bad = "an answer is empty";
                 else { var all = new HashSet<string>(wrong, StringComparer.OrdinalIgnoreCase) { right }; if (all.Count != wrong.Count + 1) bad = "two answers are the same"; }

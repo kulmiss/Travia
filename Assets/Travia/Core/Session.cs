@@ -12,7 +12,7 @@ namespace Travia.Core
         public const float PerQuestion = 20, RushTime = 60, ExtraTime = 10; public const int MaxHearts = 3;
         public static int Price(Helper h) => h == Helper.Half ? 30 : h == Helper.Time ? 20 : 40;
 
-        public readonly Mode Mode; public readonly int Level; public int Index, Score, Hearts = MaxHearts, Picked = -1; public readonly List<bool?> Log = new List<bool?>();
+        public readonly Mode Mode; public readonly int Level, Day; public int Index, Score, Hearts = MaxHearts, Picked = -1; public readonly List<bool?> Log = new List<bool?>();
         public Question Now { get; private set; } public string[] Shown { get; private set; } public int RightIndex { get; private set; } public bool Locked { get; private set; } public bool Finished { get; private set; }
         public float Left { get; private set; } public float Max { get; private set; }
         readonly List<int> _gone = new List<int>(); readonly HashSet<Helper> _used = new HashSet<Helper>(); readonly Rng _rng; List<Question> _list; int _at;
@@ -25,7 +25,7 @@ namespace Travia.Core
 
         public Session(Mode mode, QuestionBank bank, int seed, int level = 0, int day = 0)
         {
-            Mode = mode; Level = level; _rng = new Rng(seed); if (bank.All.Count == 0) throw new InvalidOperationException("There are no questions");
+            Mode = mode; Level = level; Day = day; _rng = new Rng(seed); if (bank.All.Count == 0) throw new InvalidOperationException("There are no questions");
             _list = mode == Mode.Level ? Journey.ForLevel(bank, level, _rng) : mode == Mode.Daily ? Journey.ForDay(bank, day) : mode == Mode.Guide ? Journey.ForGuide(bank) : _rng.Mix(bank.All);
             if (_list.Count == 0) _list = _rng.Mix(bank.All).GetRange(0, 1); if (mode == Mode.Rush) Left = Max = RushTime; Load();
         }
@@ -56,6 +56,9 @@ namespace Travia.Core
         {
             if (Finished || !Locked) return; Index++; if (Lost || (Total > 0 && Index >= Total)) { Finished = true; return; } Load();
         }
+
+        /// <summary>Stops a round without a fixed length early; what was reached still counts.</summary>
+        public void Stop() { if (Mode == Mode.Endless || Mode == Mode.Rush) Finished = true; }
 
         public bool Can(Helper h) => HasHelpers && !Locked && !Finished && !_used.Contains(h) && (h != Helper.Half || !Now.TrueFalse);
         public bool Use(Helper h)

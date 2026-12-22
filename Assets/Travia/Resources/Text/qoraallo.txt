@@ -63,6 +63,7 @@ quiz.time = +10 ilb.
 quiz.skip = Ka bood
 quiz.quit = Ma ka baxaysaa ciyaarta?
 quiz.quit.info = Dhibcaha ciyaartan way kaa lumayaan.
+quiz.stop.info = Waxaad hore u heshay way kuu kaydsamayaan.
 quiz.stay = Sii ciyaar
 quiz.leave = Ka bax
 
