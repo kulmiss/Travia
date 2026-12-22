@@ -36,11 +36,11 @@ namespace Travia
         /// <summary>Turns a side view (distance from the middle, height) into a round body. Sharp corners need the point twice.</summary>
         public static Mesh Lathe(string name, int seg, bool smooth, params Vector2[] side)
         {
-            var p = new List<Vector3>(); var uv = new List<Vector2>(); var t = new List<int>(); var nn = new List<Vector3>(); int rows = side.Length - 1; var face = new Vector2[rows]; for (int i = 0; i < rows; i++) { var d = side[i + 1] - side[i]; face[i] = new Vector2(d.y, -d.x).normalized; }
+            var p = new List<Vector3>(); var uv = new List<Vector2>(); var t = new List<int>(); var nn = new List<Vector3>(); int rows = side.Length - 1; float wide = 0; foreach (var q in side) wide = Mathf.Max(wide, q.x); var face = new Vector2[rows]; for (int i = 0; i < rows; i++) { var d = side[i + 1] - side[i]; face[i] = new Vector2(d.y, -d.x).normalized; }
             for (int i = 0; i < rows; i++)
             {
                 Vector2 a = face[i], b = face[i]; if (smooth) { if (i > 0 && Vector2.Dot(face[i], face[i - 1]) > .3f) a = (face[i] + face[i - 1]).normalized; if (i < rows - 1 && Vector2.Dot(face[i], face[i + 1]) > .3f) b = (face[i] + face[i + 1]).normalized; }
-                int o = p.Count; for (int k = 0; k <= seg; k++) { float g = k * Mathf.PI * 2 / seg, x = Mathf.Cos(g), z = Mathf.Sin(g); for (int j = 0; j < 2; j++) { var q = side[i + j]; var h = j == 0 ? a : b; p.Add(new Vector3(x * q.x, q.y, z * q.x)); nn.Add(new Vector3(x * h.x, h.y, z * h.x)); uv.Add(new Vector2(x * .5f + .5f, z * .5f + .5f)); } }
+                int o = p.Count; for (int k = 0; k <= seg; k++) { float g = k * Mathf.PI * 2 / seg, x = Mathf.Cos(g), z = Mathf.Sin(g); for (int j = 0; j < 2; j++) { var q = side[i + j]; var h = j == 0 ? a : b; p.Add(new Vector3(x * q.x, q.y, z * q.x)); nn.Add(new Vector3(x * h.x, h.y, z * h.x)); uv.Add(new Vector2(x * q.x / wide * .5f + .5f, z * q.x / wide * .5f + .5f)); } }
                 for (int k = 0; k < seg; k++) { int q = o + k * 2; if (side[i].x > 0) { t.Add(q); t.Add(q + 1); t.Add(q + 2); } if (side[i + 1].x > 0) { t.Add(q + 1); t.Add(q + 3); t.Add(q + 2); } }
             }
             return Make(name, p.ToArray(), nn.ToArray(), null, uv.ToArray(), t.ToArray());

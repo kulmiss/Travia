@@ -91,8 +91,8 @@ namespace Travia
         }
         void StageGround(int i, Transform at)
         {
-            float rough = i == 0 ? .5f : i == 1 ? 1.6f : i == 2 ? .1f : 1; Ground(at, "Land", -26, 26, -8, 40, 70, 60, (x, z) => Step(3.5f, 14, Mathf.Abs(x)) * Noise(x, z) * rough - (i == 0 ? Step(0, 1.3f, x - StageShore(z)) * 1.2f : 0), (x, z, y) => { var c = Color.Lerp(LandB[i], LandA[i], Noise(x * 1.7f, z * 1.6f)); return i == 0 && x > 0 ? Color.Lerp(c, Wet, Step(.02f, -.14f, y)) : c; }, _matte);
-            if (i == 0) Ground(at, "Sea", .2f, 30, -8, 44, 60, 60, (x, z) => -.17f, (x, z, y) => Water(x, z, StageShore(z)), _sea);
+            float rough = i == 0 ? .5f : i == 1 ? 1.6f : i == 2 ? .1f : 1; Ground(at, "Land", -26, 26, -20, 40, 70, 75, (x, z) => Step(3.5f, 14, Mathf.Abs(x)) * Noise(x, z) * rough - (i == 0 ? Step(0, 1.3f, x - StageShore(z)) * 1.2f : 0), (x, z, y) => { var c = Color.Lerp(LandB[i], LandA[i], Noise(x * 1.7f, z * 1.6f)); return i == 0 && x > 0 ? Color.Lerp(c, Wet, Step(.02f, -.14f, y)) : c; }, _matte);
+            if (i == 0) Ground(at, "Sea", .2f, 30, -20, 44, 60, 74, (x, z) => -.17f, (x, z, y) => Water(x, z, StageShore(z)), _sea);
         }
 
         // ---------- level buttons ----------
@@ -127,7 +127,7 @@ namespace Travia
         Transform MakeShow(string name)
         {
             var root = Child("Show " + name, _stage); if (name == "medal") { var m = Prop("medal", root).transform; m.localPosition = Vector3.up * 1.85f; return root; }
-            if (Pictures.Models.TryGetValue(name, out var p)) { var m = Prop(p.model, root).transform; m.localScale = Vector3.one * p.size; if (name == "daruur") m.localPosition = Vector3.up * 1.7f; if (name == "alaalaxay") m.localPosition = Vector3.up * .5f; return root; }
+            if (Pictures.Models.TryGetValue(name, out var p)) { var m = Prop(p.model, root).transform; m.localScale = Vector3.one * p.size; if (name == "daruur") m.localPosition = Vector3.up * 1.7f; return root; }
             if (!Pictures.Flags.TryGetValue(name, out var spec)) return root;
             const int X = 28, Y = 10; var v = new Vector3[(X + 1) * (Y + 1)]; var uv = new Vector2[v.Length]; var t = new int[X * Y * 6]; int k = 0; for (int j = 0; j <= Y; j++) for (int i = 0; i <= X; i++) { uv[j * (X + 1) + i] = new Vector2(i / (float)X, j / (float)Y); v[j * (X + 1) + i] = new Vector3(i * 2.4f / X, j * 1.6f / Y, 0); }
             for (int j = 0; j < Y; j++) for (int i = 0; i < X; i++) { int q = j * (X + 1) + i; t[k++] = q; t[k++] = q + X + 1; t[k++] = q + 1; t[k++] = q + 1; t[k++] = q + X + 1; t[k++] = q + X + 2; }

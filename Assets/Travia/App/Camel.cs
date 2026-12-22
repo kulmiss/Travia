@@ -15,7 +15,7 @@ namespace Travia
         {
             Root = new GameObject("Camel").transform; _rig = new GameObject("Rig").transform; _rig.SetParent(Root, false); Part("c_body", 0, 0, 0); _head = Part("c_head", 0, 1.95f, .42f); _hair = w.Prop("c_hair", _head); _tail = Part("c_tail", 0, 1.05f, -.92f);
             for (int i = 0; i < 4; i++) _legs[i] = Part("c_leg" + i, i % 2 == 0 ? .24f : -.24f, .85f, i < 2 ? .02f : -.7f);
-            for (int i = 0; i < 2; i++) { _lids[i] = Put(_head, Shapes.Ball, "#e8a35c", .1f, (i == 0 ? 1 : -1) * .212f, .482f, .375f, .178f, .19f, .135f); _lids[i].SetActive(false); }
+            for (int i = 0; i < 2; i++) { _lids[i] = Put(_head, Shapes.Ball, "#e8a35c", .1f, (i == 0 ? 1 : -1) * .212f, .482f, .378f, .184f, .196f, .148f); _lids[i].SetActive(false); }
             var g = Fit("koofi"); Put(g, Shapes.Cylinder, "#ffffff", 0, 0, .82f, .02f, .36f, .3f, .36f, -.12f); Hoop(g, "#ffc629", 0, .7f, .035f, .355f, .2f); Hoop(g, "#1f86ea", 0, .81f, .02f, .355f, .16f); Hoop(g, "#ffc629", 0, .92f, .005f, .35f, .16f);
             g = Fit("shades"); foreach (int s in new[] { 1, -1 }) { Put(g, Shapes.Ball, "#0e1928", 1, s * .215f, .48f, .47f, .2f, .16f, .07f, 0, s * .28f); Put(g, Shapes.Box, "#ff7a1a", .2f, s * .425f, .53f, .22f, .035f, .045f, .46f); } Put(g, Shapes.Box, "#ff7a1a", .2f, 0, .53f, .51f, .18f, .04f, .04f);
             g = Fit("cap"); Put(g, Shapes.Dome, "#1f86ea", .1f, 0, .62f, .03f, .44f, .4f, .44f, -.1f); Put(g, Shapes.Cylinder, "#ffffff", .1f, 0, .655f, .43f, .32f, .045f, .3f, .12f); Put(g, Shapes.Ball, "#ffffff", .1f, 0, 1.02f, -.01f, .05f, .05f, .05f); Put(g, Shapes.Ball, "#ffffff", .1f, 0, .83f, .405f, .09f, .09f, .035f, -.4f);

@@ -7,7 +7,7 @@ namespace Travia.Core
     {
         /// <summary>Name in suaalo.txt, model, and size on the stage.</summary>
         public static readonly Dictionary<string, (string model, float size)> Models = new Dictionary<string, (string, float)> {
-            ["aqal"] = ("aqal", 1.75f), ["laydh-badeed"] = ("light", .82f), ["doon"] = ("dhow", 1f), ["masjid"] = ("mosque", 1.05f), ["geed-timireed"] = ("palm", 1.35f), ["qansax"] = ("acacia", 1.6f), ["ido"] = ("sheep", 2.7f), ["baabuur"] = ("car", 2.6f), ["alaalaxay"] = ("shell", 11f), ["daruur"] = ("cloud2", 1.35f) };
+            ["aqal"] = ("aqal", 1.75f), ["laydh-badeed"] = ("light", .82f), ["doon"] = ("dhow", 1f), ["masjid"] = ("mosque", 1.05f), ["geed-timireed"] = ("palm", 1.35f), ["qansax"] = ("acacia", 1.6f), ["ido"] = ("sheep", 2.7f), ["baabuur"] = ("car", 2.6f), ["daruur"] = ("cloud2", 1.35f) };
 
         /// <summary>
         /// Flags as simple shapes on a field 30 wide and 20 high, painted in order:

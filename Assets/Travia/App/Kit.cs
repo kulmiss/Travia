@@ -12,11 +12,12 @@ namespace Travia
     {
         sealed class Shape { public List<Vector2[]> Subs = new List<Vector2[]>(); public List<bool> Closed = new List<bool>(); public Color? Fill; public bool HasFill = true, EvenOdd, HasStroke, Round; public Color? Stroke; public float Width = 1; }
         static Dictionary<string, List<Shape>> _all; readonly List<Shape> _shapes;
-        public Icon(string name, float size = 24, string css = null) { AddToClassList("icon"); if (css != null) AddToClassList(css); style.width = size; style.height = size; pickingMode = PickingMode.Ignore; _all ??= Read(); _all.TryGetValue(name, out _shapes); if (_shapes == null) Debug.LogWarning("No icon called " + name); generateVisualContent += Draw; }
+        public Icon(string name, float size = 24, string css = null) { AddToClassList("icon"); if (css != null) foreach (var c in css.Split(' ')) AddToClassList(c); style.width = size; style.height = size; pickingMode = PickingMode.Ignore; _all ??= Read(); _all.TryGetValue(name, out _shapes); if (_shapes == null) Debug.LogWarning("No icon called " + name); generateVisualContent += Draw; schedule.Execute(() => { if (resolvedStyle.color != _drawn) MarkDirtyRepaint(); }).Every(50); }
+        Color _drawn; // a colour that changes slowly must be drawn again
 
         void Draw(MeshGenerationContext c)
         {
-            if (_shapes == null) return; var p = c.painter2D; float k = contentRect.width / 24; if (!(k > 0)) return; var now = resolvedStyle.color;
+            if (_shapes == null) return; var p = c.painter2D; float k = contentRect.width / 24; if (!(k > 0)) return; var now = _drawn = resolvedStyle.color;
             foreach (var s in _shapes)
             {
                 void Path() { p.BeginPath(); for (int i = 0; i < s.Subs.Count; i++) { var a = s.Subs[i]; p.MoveTo(a[0] * k); for (int j = 1; j + 2 < a.Length; j += 3) p.BezierCurveTo(a[j] * k, a[j + 1] * k, a[j + 2] * k); if (s.Closed[i]) p.ClosePath(); } }
@@ -82,7 +83,9 @@ namespace Travia
     {
         public static VisualElement Box(string css, params VisualElement[] kids) { var e = new VisualElement(); Css(e, css); foreach (var k in kids) if (k != null) e.Add(k); return e; }
         public static T Css<T>(T e, string css) where T : VisualElement { if (!string.IsNullOrEmpty(css)) foreach (var c in css.Split(' ')) e.AddToClassList(c); if (!(e is Button) && !(e is ScrollView)) e.pickingMode = PickingMode.Ignore; return e; }
-        public static Label Text(string s, string css = null) => Css(new Label(s) { enableRichText = false }, css);
+        public static Label Text(string s, string css = null) => Css(new Label(Joined(s, css)) { enableRichText = false }, css);
+        /// <summary>Keeps the last two words of a longer text together, so that no short word stands alone on the last line.</summary>
+        static string Joined(string s, string css) { if (css == null || s == null || s.Length < 24) return s; string c = css.Split(' ')[0]; int i = s.LastIndexOf(' '); return (c == "q" || c == "p" || c == "title" || c == "say") && i > 0 && s.Length - i < 10 ? s.Substring(0, i) + "\u00a0" + s.Substring(i + 1) : s; }
         public static Button Tap(string css, Action act, params VisualElement[] kids) { var b = new Button { text = "" }; b.ClearClassList(); Css(b, css); foreach (var k in kids) if (k != null) b.Add(k); if (act != null) b.clicked += act; b.focusable = false; return b; }
         public static Button Big(string s, Action act, string css = null, string icon = null) => Tap("big " + css, act, icon == null ? null : new Icon(icon, 24), Text(s));
         public static VisualElement Gap(float grow = 1) { var e = Box(null); e.style.flexGrow = grow; return e; }

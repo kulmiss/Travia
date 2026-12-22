@@ -79,7 +79,7 @@ tally.record = Rikoor cusub!
 tally.good = Si fiican ayaad u ciyaartay!
 tally.right = Jawaabo sax ah
 
-streak.row = {0} maalmood oo isku xigta
+streak.row = Maalmo isku xigta: {0}
 streak.savers = Badbaadiyayaal: {0}
 streak.saved = Badbaadiyaha ayaa ilaaliyay maalmahaaga isku xigta!
 player.level = Darajada {0}

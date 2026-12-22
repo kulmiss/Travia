@@ -29,6 +29,6 @@ For true or false, write `+ Run` and `- Been`, or `+ Been` and `- Run`.
 
 ## Pictures
 
-3D pictures: `aqal` (Somali house), `laydh-badeed` (lighthouse), `doon` (boat), `masjid` (mosque), `geed-timireed` (date palm), `qansax` (acacia tree), `ido` (sheep), `baabuur` (car), `alaalaxay` (shell), `daruur` (cloud)
+3D pictures: `aqal` (Somali house), `laydh-badeed` (lighthouse), `doon` (boat), `masjid` (mosque), `geed-timireed` (date palm), `qansax` (acacia tree), `ido` (sheep), `baabuur` (car), `daruur` (cloud)
 
 Flags: `calan-soomaaliya`, `calan-jabuuti`, `calan-jabaan`, `calan-faransiis`, `calan-talyaani`, `calan-jarmal`, `calan-turki`, `calan-yaman`, `calan-imaaraadka`, `calan-falastiin`, `calan-suudaan`, `calan-nayjeeriya`, `calan-ruushka`, `calan-iswiidhan`, `calan-iswiserlaan`, `calan-shiinaha`, `calan-bangladesh`, `calan-indooneesiya`, `calan-yukrayn`, `calan-gana`
