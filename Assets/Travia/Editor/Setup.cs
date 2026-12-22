@@ -16,7 +16,7 @@ namespace Travia.EditorTools
 
         [MenuItem("Travia/Set up project")] public static void Run()
         {
-            Directory.CreateDirectory(Cfg); AssetDatabase.Refresh(); Graphics(); Panel(); Import(); Player(); if (!File.Exists(Scene)) EditorSceneManager.SaveScene(EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single), Scene); EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(Scene, true) }; AssetDatabase.SaveAssets(); Debug.Log("[Setup] Done");
+            Directory.CreateDirectory(Cfg); AssetDatabase.Refresh(); Graphics(); Panel(); Import(); Player(); Unity.Notifications.NotificationSettings.AndroidSettings.RescheduleOnDeviceRestart = true; if (!File.Exists(Scene)) EditorSceneManager.SaveScene(EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single), Scene); EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(Scene, true) }; AssetDatabase.SaveAssets(); Debug.Log("[Setup] Done");
         }
         static void Graphics()
         {
@@ -34,7 +34,7 @@ namespace Travia.EditorTools
         static void Import()
         {
             foreach (var g in AssetDatabase.FindAssets("t:AudioClip", new[] { "Assets/Travia/Resources/Audio" })) { if (!(AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(g)) is AudioImporter a)) continue; bool tune = a.assetPath.Contains("/music"); var d = a.defaultSampleSettings; var want = tune ? AudioClipLoadType.Streaming : AudioClipLoadType.DecompressOnLoad; if (d.loadType == want) continue; d.loadType = want; d.compressionFormat = tune ? AudioCompressionFormat.Vorbis : AudioCompressionFormat.ADPCM; if (tune) d.quality = .6f; a.defaultSampleSettings = d; a.SaveAndReimport(); }
-            Picture("Assets/Travia/Resources/Models/numbers.png", true); foreach (var n in new[] { "icon", "icon_fg", "icon_bg", "bell" }) Picture("Assets/Travia/Art/" + n + ".png", false);
+            Picture("Assets/Travia/Resources/Models/numbers.png", true); foreach (var n in new[] { "icon", "icon_fg", "icon_bg", "icon_mono", "bell" }) Picture("Assets/Travia/Art/" + n + ".png", false);
         }
         static void Picture(string path, bool mips) { if (!(AssetImporter.GetAtPath(path) is TextureImporter t)) return; if (t.npotScale == TextureImporterNPOTScale.None && t.mipmapEnabled == mips && t.isReadable == !mips) return; t.npotScale = TextureImporterNPOTScale.None; t.mipmapEnabled = mips; t.isReadable = !mips; t.wrapMode = TextureWrapMode.Clamp; t.alphaIsTransparency = true; t.anisoLevel = 4; t.textureCompression = TextureImporterCompression.Uncompressed; t.SaveAndReimport(); }
         static void Player()
@@ -43,7 +43,7 @@ namespace Travia.EditorTools
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait; PlayerSettings.colorSpace = ColorSpace.Linear; PlayerSettings.SetScriptingBackend(and, ScriptingImplementation.IL2CPP); PlayerSettings.SetManagedStrippingLevel(and, ManagedStrippingLevel.Low); PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64; PlayerSettings.Android.minSdkVersion = (AndroidSdkVersions)26; PlayerSettings.Android.targetSdkVersion = (AndroidSdkVersions)36; PlayerSettings.SplashScreen.backgroundColor = new Color32(28, 127, 224, 255);
             var all = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset"); if (all.Length > 0) { var s = new SerializedObject(all[0]); var p = s.FindProperty("activeInputHandler"); if (p != null && p.intValue != 1) { p.intValue = 1; s.ApplyModifiedPropertiesWithoutUndo(); } }
             Texture2D Tex(string n) => AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Travia/Art/" + n + ".png"); if (Tex("icon") == null) return; PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { Tex("icon") }, IconKind.Any);
-            foreach (var k in PlayerSettings.GetSupportedIconKinds(and)) { if (!k.ToString().Contains("Adaptive")) continue; var icons = PlayerSettings.GetPlatformIcons(and, k); foreach (var i in icons) { if (i.minLayerCount > 2) i.SetTextures(Tex("icon_bg"), Tex("icon_fg"), Tex("icon_fg")); else i.SetTextures(Tex("icon_bg"), Tex("icon_fg")); } PlayerSettings.SetPlatformIcons(and, k, icons); }
+            foreach (var k in PlayerSettings.GetSupportedIconKinds(and)) { if (!k.ToString().Contains("Adaptive")) continue; var icons = PlayerSettings.GetPlatformIcons(and, k); foreach (var i in icons) { if (i.maxLayerCount > 2) i.SetTextures(Tex("icon_bg"), Tex("icon_fg"), Tex("icon_mono")); else i.SetTextures(Tex("icon_bg"), Tex("icon_fg")); } PlayerSettings.SetPlatformIcons(and, k, icons); }
         }
     }
 }
