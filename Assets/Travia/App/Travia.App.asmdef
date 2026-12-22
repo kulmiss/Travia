@@ -1,0 +1,1 @@
+{ "name": "Travia.App", "rootNamespace": "Travia", "references": ["Travia.Core", "Unity.InputSystem", "Unity.Notifications.Android", "Unity.Notifications.Unified", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"], "autoReferenced": true }

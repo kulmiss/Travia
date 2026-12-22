@@ -1,0 +1,25 @@
+# Unity
+/Library/
+/Temp/
+/Logs/
+/UserSettings/
+/Builds/
+/obj/
+/.utmp/
+/build/
+/*.csproj
+*.sln
+*.slnx
+*.csproj.user
+# Tools
+tools/**/bin/
+tools/**/obj/
+__pycache__/
+# Secrets: never commit
+*.keystore
+*.jks
+*.p12
+*.ulf
+secrets*
+ProjectSettings/PackageManager.policy
+/Assets/InitTestScene*

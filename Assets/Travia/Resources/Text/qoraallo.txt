@@ -1,0 +1,156 @@
+// Dhammaan qoraallada appka. All text of the app.
+// Change only what stands after "=". Keep {0} and {1}: the game fills them in.
+
+app.name = Travia
+splash.start = Bilow
+
+guide.hello = Soo dhawoow! Magacaygu waa Geelle. Aan ku tijaabinno saddex su’aalood oo fudud.
+guide.start = Aan bilowno
+name.title = Aad baad u fiican tahay! Naanaystaadu waa maxay?
+name.start = Safarka bilow
+name.edit = Naanaystaada
+name.default = Ciyaaryahan
+
+common.save = Kaydi
+common.change = Beddel
+common.close = Xir
+common.continue = Sii wad
+common.play = Ciyaar
+common.again = Mar kale
+common.retry = Isku day mar kale
+common.okay = Waa yahay
+common.level = Heerka {0}
+common.tomap = Ku noqo safarka
+
+nav.map = Safarka
+nav.shop = Dukaanka
+nav.badges = Billadaha
+nav.profile = Aniga
+
+region.0 = Xeebta
+region.1 = Lamadegaanka
+region.2 = Magaalada
+region.3 = Miyiga
+subject.0 = Juqraafi
+subject.1 = Islaamka
+subject.2 = Aqoonta adduunka
+subject.3 = Dhaqanka Soomaalida
+
+level.questions = Su’aalood
+level.hearts = Nolol
+level.seconds = Ilbiriqsi
+level.locked = Marka hore dhammee heerka {0}
+level.finished = Hambalyo! Safarka oo dhan waad dhammaysay.
+
+rush.short = 60 ilb.
+rush.title = 60 ilbiriqsi
+rush.info = Ka jawaab inta ugu badan ee aad awooddo ka hor inta aan waqtigu dhammaan.
+daily.short = Maanta
+daily.title = Su’aalaha maanta
+daily.info = Shan su’aalood oo cusub maalin kasta. Dhammee si aad u sii haysato maalmahaaga isku xigta.
+daily.reward = Abaalmarin: {0} qadaadiic
+daily.done = Maanta waad dhammaysay
+endless.short = Badbaado
+endless.title = Badbaado
+endless.info = Su’aaluhu ma dhammaadaan. Saddex khalad kaddib ciyaartu way istaagaysaa.
+mode.best = Rikoorkaaga: {0}
+
+quiz.right = Waa sax!
+quiz.wrong = Waa khalad
+quiz.timeout = Waqtigii waa dhammaaday
+quiz.half = 50/50
+quiz.time = +10 ilb.
+quiz.skip = Ka bood
+quiz.quit = Ma ka baxaysaa ciyaarta?
+quiz.quit.info = Dhibcaha ciyaartan way kaa lumayaan.
+quiz.stay = Sii ciyaar
+quiz.leave = Ka bax
+
+done.title = Heerka {0} waad dhammaysay!
+done.right = Sax
+done.xp = XP
+done.coins = Qadaadiic
+done.share = La wadaag
+done.levelup = Darajo cusub: {0}! +{1} qadaadiic
+over.title = Noloshii way kaa dhammaatay
+over.right = Jawaabo sax ah: {0}
+tally.daily = Su’aalaha maanta waad dhammaysay!
+tally.record = Rikoor cusub!
+tally.good = Si fiican ayaad u ciyaartay!
+tally.right = Jawaabo sax ah
+
+streak.row = {0} maalmood oo isku xigta
+streak.savers = Badbaadiyayaal: {0}
+streak.saved = Badbaadiyaha ayaa ilaaliyay maalmahaaga isku xigta!
+player.level = Darajada {0}
+player.xp = {0} / {1} XP
+
+share.title = La wadaag
+share.text = Waxaan ciyaarayaa Travia! Ma iga badin kartaa?
+share.saved = Sawirka waa la kaydiyay
+
+shop.owned = Waad leedahay
+shop.worn = Xiran
+shop.isworn = Waa xiran yahay
+shop.wear = Xiro
+shop.buy = Iibso {0}
+shop.short = Waxaa kaa dhiman {0} qadaadiic
+shop.saver = Badbaadiyaha maalmaha
+shop.saver.have = Waxaad haysataa {0}
+shop.saver.full = Waxaad haysataa intii ugu badnayd
+shop.left = Waxaa kuu haray {0} qadaadiic
+outfit.none = Caadi
+outfit.koofi = Koofi
+outfit.shades = Muraayado
+outfit.cap = Koofiyad
+outfit.crown = Taaj
+outfit.space = Cirbixiye
+
+badges.have = Waxaad haysataa {0} ka mid ah {1}
+badge.new = Billad cusub!
+badge.first = Tallaabada koowaad
+badge.first.info = Dhammee heerkaaga koowaad.
+badge.streak5 = Shan maalmood
+badge.streak5.info = Ciyaar shan maalmood oo isku xigta.
+badge.stars3 = Saddex xiddigood
+badge.stars3.info = Hel saddex xiddigood hal heer.
+badge.right100 = Boqol sax
+badge.right100.info = Si sax ah uga jawaab 100 su’aalood.
+badge.rush20 = Xawaare
+badge.rush20.info = Hel 20 jawaab oo sax ah 60 ilbiriqsi gudahood.
+badge.endless30 = Badbaade
+badge.endless30.info = Hel 30 jawaab oo sax ah ciyaarta Badbaado.
+badge.coast = Badmaax
+badge.coast.info = Dhammee dhammaan heerarka Xeebta.
+badge.desert = Lamadegaan
+badge.desert.info = Dhammee dhammaan heerarka Lamadegaanka.
+badge.city = Reer magaal
+badge.city.info = Dhammee dhammaan heerarka Magaalada.
+badge.country = Reer miyi
+badge.country.info = Dhammee dhammaan heerarka Miyiga.
+badge.perfect = Aqoonyahan
+badge.perfect.info = Shan jeer dhammee heer adigoon khaldamin.
+badge.streak30 = Bil dhan
+badge.streak30.info = Ciyaar 30 maalmood oo isku xigta.
+
+profile.levels = Heer dhammaad
+profile.right = Jawaab sax
+profile.stars = Xiddigood
+profile.badges = Billadood
+day.0 = Sab
+day.1 = Axa
+day.2 = Isn
+day.3 = Tal
+day.4 = Arb
+day.5 = Kha
+day.6 = Jim
+
+options.title = Dejinta
+options.sound = Codadka
+options.music = Muusigga
+options.buzz = Gariirka
+options.bell = Xusuusin maalinle ah
+
+bell.title = Travia
+bell.text = Su’aalaha maanta way ku sugayaan. Kaalay oo ka jawaab!
+bell.channel = Xusuusin maalinle ah

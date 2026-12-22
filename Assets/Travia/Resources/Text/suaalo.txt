@@ -1,0 +1,1764 @@
+// Su’aalaha Travia. All questions of the game are in this one file.
+//
+// Sidee loo beddelaa (how to edit):
+//   * su’aasha (question)          + jawaabta saxda ah (right answer)      - jawaab khaldan (wrong answer, three of them)
+//   @ sawir (picture name)         # xigasho (source)                      ? fadlan hubi (please check, not shown in the game)
+// For true or false write "+ Run" and "- Been", or "+ Been" and "- Run".
+// Leave an empty line between questions. The game mixes the answers itself.
+// Each subject runs from easy to hard, and its levels share the questions in this order (about 10 for each level).
+// A question with a typing mistake is left out of the game, and Unity names its line. Picture names: see docs/SUAALO.md
+
+== Juqraafi ==
+
+* Qaaradda ugu weyn adduunka waa tee?
++ Aasiya
+- Afrika
+- Yurub
+- Antarktika
+
+* Soomaaliya waxay ku taal qaaraddee?
++ Afrika
+- Aasiya
+- Yurub
+- Awstaraaliya
+
+* Magaalo-madaxda Soomaaliya waa tee?
++ Muqdisho
+- Hargeysa
+- Kismaayo
+- Garoowe
+
+* Badweynta ugu weyn adduunka waa tee?
++ Baasifig
+- Hindiya
+- Atlaantik
+- Arktik
+
+* Muqdisho waxay ku taal xeebta Badweynta Hindiya.
++ Run
+- Been
+
+* Calankan waa kan waddankee?
++ Jabuuti
+- Kenya
+- Itoobiya
+- Suudaan
+@ calan-jabuuti
+
+* Magaalo-madaxda Kenya waa tee?
++ Nayroobi
+- Mombaasa
+- Kambaala
+- Kisuumu
+
+* Magaalo-madaxda Itoobiya waa tee?
++ Addis Ababa
+- Jigjiga
+- Diridhaba
+- Asmara
+
+* Soomaaliya waxay xuduud la leedahay Jabuuti.
++ Run
+- Been
+
+* Calankan waa kan waddankee?
++ Jabaan
+- Shiinaha
+- Turkiga
+- Hindiya
+@ calan-jabaan
+
+* Webiga ugu dheer Afrika waa kee?
++ Niil
+- Kongo
+- Jubba
+- Niger
+
+* Magaalo-madaxda Masar waa tee?
++ Qaahira
+- Iskandariya
+- Aswaan
+- Luksor
+
+* Adduunku imisa qaaradood ayuu leeyahay?
++ 7
+- 5
+- 4
+- 9
+
+* Afrika waa qaaradda ugu weyn adduunka.
++ Been
+- Run
+
+* Magaalo-madaxda Faransiiska waa tee?
++ Baariis
+- Marsay
+- Liyoon
+- Boordoo
+
+* Calankan waa kan waddankee?
++ Turkiga
+- Tuuniisiya
+- Baakistaan
+- Shiinaha
+@ calan-turki
+
+* Lamadegaanka kulul ee ugu weyn adduunka waa kee?
++ Saxaraha
+- Kalahari
+- Goobi
+- Namiib
+
+* Magaalo-madaxda Sacuudiga waa tee?
++ Riyaad
+- Jidda
+- Maka
+- Madiina
+
+* Buurta ugu dheer adduunka waa tee?
++ Everest
+- Kilimanjaro
+- K2
+- Shimbiris
+
+* Jasiiraddu waa dhul biyo ka wareegsan yihiin dhan walba.
++ Run
+- Been
+
+* Magaalo-madaxda Turkiga waa tee?
++ Ankara
+- Istanbuul
+- Isimiir
+- Antaaliya
+
+* Buurta ugu dheer Afrika waa tee?
++ Kilimanjaro
+- Buurta Kenya
+- Shimbiris
+- Raas Dashen
+
+* Calankan waa kan waddankee?
++ Faransiiska
+- Talyaaniga
+- Ruushka
+- Holland
+@ calan-faransiis
+
+* Magaalo-madaxda Ingiriiska waa tee?
++ Landhan
+- Manjestar
+- Lifarbuul
+- Birmingham
+
+* Gacanka Cadmeed wuxuu kala qaybiyaa Soomaaliya iyo waddankee?
++ Yaman
+- Masar
+- Hindiya
+- Iiraan
+
+* Istanbuul waa magaalo-madaxda Turkiga.
++ Been
+- Run
+
+* Labada webi ee ugu waaweyn Soomaaliya waa kuwee?
++ Jubba iyo Shabeelle
+- Niil iyo Jubba
+- Tana iyo Shabeelle
+- Kongo iyo Niger
+
+* Ahraamta caanka ah ee Giisa waxay ku yaalliin waddankee?
++ Masar
+- Suudaan
+- Ciraaq
+- Marooko
+
+* Calankan waa kan waddankee?
++ Jarmalka
+- Biljamka
+- Isbaanishka
+- Ruushka
+@ calan-jarmal
+
+* Magaalo-madaxda Yugaandha waa tee?
++ Kambaala
+- Kigaali
+- Entebbe
+- Nayroobi
+
+* Buurta Kilimanjaro waxay ku taal waddankee?
++ Tansaaniya
+- Kenya
+- Yugaandha
+- Itoobiya
+
+* Magaalo-madaxda Talyaaniga waa tee?
++ Rooma
+- Milaano
+- Naabuli
+- Turiin
+
+* Dhulbaraha (khadka Dhulka u qaybiya laba) wuxuu maraa Kenya.
++ Run
+- Been
+
+* Calankan waa kan waddankee?
++ Talyaaniga
+- Faransiiska
+- Jarmalka
+- Isbaanishka
+@ calan-talyaani
+
+* Magaalo-madaxda Yaman waa tee?
++ Sanca
+- Cadan
+- Taciz
+- Mukalla
+
+* Waddanka ugu dhulka ballaaran adduunka waa kee?
++ Ruushka
+- Kanada
+- Shiinaha
+- Maraykanka
+
+* Harada ugu weyn Afrika waa tee?
++ Fiktooriya
+- Tanganyika
+- Malaawi
+- Jaad
+
+* Magaalo-madaxda Qadar waa tee?
++ Dooxa
+- Manaama
+- Masqad
+- Abu Dabey
+
+* Masar waxay ku taal koonfurta Afrika.
++ Been
+- Run
+
+* Calankan waa kan waddankee?
++ Falastiin
+- Yaman
+- Kuwayt
+- Ciraaq
+@ calan-falastiin
+
+* Magaalo-madaxda Ruushka waa tee?
++ Moosko
+- Saynt Beetarsbaag
+- Kiyeef
+- Minisk
+
+* Magaalo-madaxda Jabaan waa tee?
++ Tookiyo
+- Oosaaka
+- Kiyooto
+- Seel
+
+* Calankan waa kan waddankee?
++ Nayjeeriya
+- Gaana
+- Senegaal
+- Kamiruun
+@ calan-nayjeeriya
+
+* Kanaalka isku xira Badda Cas iyo Badda Dhexe waa kee?
++ Kanaalka Suweys
+- Kanaalka Banama
+- Baab al-Mandab
+- Marinka Hormuz
+
+* Awstaraaliya waxay ku taal qaaradda Yurub.
++ Been
+- Run
+
+* Magaalo-madaxda Suudaan waa tee?
++ Khartuum
+- Juuba
+- Kasala
+- Umm Durmaan
+
+* Magaalo-madaxda Shiinaha waa tee?
++ Beejiin
+- Shangaay
+- Hong Kong
+- Tookiyo
+
+* Magaalo-madaxda Ciraaq waa tee?
++ Baqdaad
+- Basra
+- Muusil
+- Dimishiq
+
+* Webiga Shabeelle wuxuu ka soo bilowdaa waddankee?
++ Itoobiya
+- Kenya
+- Yugaandha
+- Jabuuti
+
+* Calankan waa kan waddankee?
++ Shiinaha
+- Fiyatnaam
+- Turkiga
+- Jabaan
+@ calan-shiinaha
+
+* Magaalo-madaxda Jarmalka waa tee?
++ Berliin
+- Miyuunikh
+- Hamburg
+- Farankafuurt
+
+* Burj Khaliifa, dhismaha dheer ee caanka ah, wuxuu ku yaal magaaladee?
++ Dubay
+- Dooxa
+- Riyaad
+- Istanbuul
+
+* Calankan waa kan waddankee?
++ Iswiidhan
+- Noorweey
+- Finland
+- Denmark
+@ calan-iswiidhan
+
+* Magaalo-madaxda Isbaanishka waa tee?
++ Madriid
+- Barsaloona
+- Sifiiliya
+- Lisboon
+
+* Webiga Niil wuxuu ku shubmaa Badda Dhexe.
++ Run
+- Been
+
+* Waddanka ugu dadka badan adduunka waa kee?
++ Hindiya
+- Maraykanka
+- Ruushka
+- Baraasiil
+# Qaramada Midoobay, 2023
+
+* Marinka isku xira Badda Cas iyo Gacanka Cadmeed waa kee?
++ Baab al-Mandab
+- Hormuz
+- Suweys
+- Jibraltar
+
+* Magaalo-madaxda Maraykanka waa tee?
++ Waashinton
+- Niyuu Yoork
+- Los Anjelis
+- Shikaago
+
+* Calankan waa kan waddankee?
++ Indooneesiya
+- Jabaan
+- Turkiga
+- Shiinaha
+@ calan-indooneesiya
+
+* Kanada waxay xuduud la leedahay Baraasiil.
++ Been
+- Run
+
+* Webiga Amasoon wuxuu ku yaal qaaraddee?
++ Koonfur Ameerika
+- Afrika
+- Aasiya
+- Yurub
+
+* Magaalo-madaxda Kanada waa tee?
++ Otawa
+- Toronto
+- Mantariyaal
+- Fankuufar
+
+* Calankan waa kan waddankee?
++ Bangladesh
+- Jabaan
+- Baakistaan
+- Sacuudiga
+@ calan-bangladesh
+
+* Buurta Fuji waxay ku taal waddankee?
++ Jabaan
+- Shiinaha
+- Indooneesiya
+- Nebaal
+
+* Madagaskar waa jasiirad ku taal Badweynta Hindiya.
++ Run
+- Been
+
+* Magaalo-madaxda Awstaraaliya waa tee?
++ Kanbera
+- Siidni
+- Melbarn
+- Beert
+
+* Waddanka aan lahayn xeeb badeed waa kee?
++ Itoobiya
+- Kenya
+- Jabuuti
+- Soomaaliya
+
+* Calankan waa kan waddankee?
++ Yukrayn
+- Iswiidhan
+- Ruushka
+- Poland
+@ calan-yukrayn
+
+* Waddanka ugu yar adduunka waa kee?
++ Faatikaan
+- Monako
+- Maalta
+- Jabuuti
+
+* Magaalo-madaxda Tansaaniya waa tee?
++ Doodooma
+- Daaru Salaam
+- Aruusha
+- Sansibaar
+
+* Qaahira waxay ku taal webiga Niil.
++ Run
+- Been
+
+* Calankan waa kan waddankee?
++ Gaana
+- Nayjeeriya
+- Itoobiya
+- Senegaal
+@ calan-gana
+
+* Magaalo-madaxda Baraasiil waa tee?
++ Barasiiliya
+- Riyo de Janeyro
+- Saaw Baawlo
+- Buwenos Ayres
+
+* Marinka Jibraltar wuxuu kala qaybiyaa Afrika iyo qaaraddee?
++ Yurub
+- Aasiya
+- Awstaraaliya
+- Koonfur Ameerika
+
+* Magaalo-madaxda Baakistaan waa tee?
++ Islaamabaad
+- Karaaji
+- Laahoor
+- Kaabuul
+
+* Harada ugu qoto dheer adduunka waa tee?
++ Baykaal
+- Fiktooriya
+- Tanganyika
+- Jaad
+
+* Siidni waa magaalo-madaxda Awstaraaliya.
++ Been
+- Run
+
+* Magaalo-madaxda Marooko waa tee?
++ Rabaat
+- Daarul Baydaa
+- Maraakish
+- Tuunis
+
+* Buurta Everest waxay ku taal xuduudda Shiinaha iyo waddankee?
++ Nebaal
+- Baakistaan
+- Jabaan
+- Mongooliya
+
+* Buurta ugu dheer Soomaaliya waa tee?
++ Shimbiris
+- Kilimanjaro
+- Buur Heybe
+- Raas Dashen
+
+== Islaam ==
+
+* Bisha la soomo waa tee?
++ Ramadaan
+- Rajab
+- Shawwaal
+- Muxarram
+# Qur’aan 2:185
+
+* Salaadaha waajibka ah ee maalintii waa imisa?
++ 5
+- 3
+- 4
+- 6
+# Bukhaari 8
+
+* Kacbadu waxay ku taal magaaladee?
++ Maka
+- Madiina
+- Qudus
+- Qaahira
+# Qur’aan 3:96
+
+* Muslimiintu waxay u jeestaan Kacbada marka ay tukanayaan.
++ Run
+- Been
+# Qur’aan 2:144
+
+* Tiirarka Islaamku waa imisa?
++ 5
+- 4
+- 6
+- 7
+# Bukhaari 8
+
+* Kitaabka barakaysan ee Muslimiinta waa kee?
++ Qur’aanka
+- Tawreed
+- Injiil
+- Sabuur
+
+* Dhismahan Muslimiintu maxay ku gutaan?
++ Salaad
+- Ganacsi
+- Ciyaar
+- Beerasho
+@ masjid
+
+* Suuradda ugu horreysa Qur’aanka waa tee?
++ Al-Faatixa
+- Al-Baqara
+- Yaasiin
+- Al-Ikhlaas
+
+* Salaadda ka hor waa in la weysaysto.
++ Run
+- Been
+# Qur’aan 5:6
+
+* Salaadda la tukado waaberiga waa tee?
++ Subax
+- Duhur
+- Casar
+- Cisho
+
+* Tiirka koowaad ee Islaamka waa kee?
++ Shahaadada
+- Salaadda
+- Sakada
+- Xajka
+# Bukhaari 8
+
+* Maalinta ugu fadliga badan toddobaadka waa tee?
++ Jimce
+- Isniin
+- Khamiis
+- Sabti
+# Muslim 854
+
+* Nabi Muxammad (NNKH) wuxuu ku dhashay magaaladee?
++ Maka
+- Madiina
+- Daa’if
+- Qudus
+
+* Qur’aanku wuxuu ka kooban yahay imisa suuradood?
++ 114
+- 100
+- 120
+- 99
+
+* Qur’aanka waxaa lagu soo dejiyay af Carabi.
++ Run
+- Been
+# Qur’aan 12:2
+
+* Ciidda timaadda Ramadaan kaddib waa tee?
++ Ciidul-Fidri
+- Ciidul-Adxa
+- Cashuuraa
+- Mawliid
+
+* Xajka waxaa lagu gutaa magaaladee?
++ Maka
+- Madiina
+- Qudus
+- Riyaad
+# Qur’aan 3:97
+
+* Malaa’igta waxyiga keeni jirtay waa tee?
++ Jibriil
+- Miikaa’iil
+- Israafiil
+- Maalik
+# Qur’aan 2:97
+
+* Sakadu waxay ka mid tahay tiirarka Islaamka.
++ Run
+- Been
+# Bukhaari 8
+
+* Salaadda Subax waa imisa rakcadood?
++ 2
+- 3
+- 4
+- 1
+
+* Salaadda Maqrib waa imisa rakcadood?
++ 3
+- 2
+- 4
+- 5
+
+* Nabigu (NNKH) wuxuu Maka uga hijrooday magaaladee?
++ Madiina
+- Daa’if
+- Qudus
+- Dimishiq
+
+* Salaadda Duhur waa saddex rakcadood.
++ Been
+- Run
+
+* Nabigii markabka dhisay waa kee?
++ Nuux
+- Ibraahiim
+- Muusa
+- Yuunus
+# Qur’aan 11:37-38
+
+* Nabigii nibirigu liqay waa kee?
++ Yuunus
+- Nuux
+- Yuusuf
+- Luudh
+# Qur’aan 37:139-142
+
+* Suuradda ugu dheer Qur’aanka waa tee?
++ Al-Baqara
+- Aal-Cimraan
+- An-Nisaa
+- Al-Kahf
+
+* Nabigii ugu horreeyay waa kee?
++ Aadam
+- Nuux
+- Idriis
+- Ibraahiim
+
+* Xajku wuxuu dhacaa bishee?
++ Dul-Xijja
+- Ramadaan
+- Shacbaan
+- Muxarram
+
+* Qur’aanku wuxuu ka kooban yahay 100 suuradood.
++ Been
+- Run
+
+* Ciidda la gowraco xoolaha waa tee?
++ Ciidul-Adxa
+- Ciidul-Fidri
+- Cashuuraa
+- Mawliid
+
+* Khaliifkii ugu horreeyay waa kee?
++ Abuu Bakar
+- Cumar
+- Cusmaan
+- Cali
+
+* Hooyada Nabi Muxammad (NNKH) magaceedu waa maxay?
++ Aamina
+- Khadiija
+- Xaliima
+- Faadumo
+
+* Nabigii Alle uga jeexay badda waa kee?
++ Muusa
+- Daa’uud
+- Nuux
+- Saalax
+# Qur’aan 26:63
+
+* Qur’aanku wuxuu u qaybsan yahay imisa juz?
++ 30
+- 20
+- 40
+- 60
+
+* Soonku wuxuu ku eg yahay qorrax-dhaca.
++ Run
+- Been
+# Qur’aan 2:187
+
+* Nabigii Alle birta u jilciyay waa kee?
++ Daa’uud
+- Sulaymaan
+- Idriis
+- Ayuub
+# Qur’aan 34:10
+
+* Nabigii walaalihiis ceelka ku rideen waa kee?
++ Yuusuf
+- Yacquub
+- Isxaaq
+- Yuunus
+# Qur’aan 12:15
+
+* Habeenka ka khayr badan kun bilood waa kee?
++ Laylatul-Qadr
+- Habeenka Ciidda
+- Habeenka Jimcaha
+- Habeenka Cashuuraa
+# Qur’aan 97:3
+
+* Suuradda Al-Ikhlaas waa suuradda ugu dheer Qur’aanka.
++ Been
+- Run
+
+* Waxyigu wuxuu Nabiga (NNKH) ugu horreyn ugu yimid godkee?
++ Xiraa
+- Thawr
+- Uxud
+- Carafaat
+# Bukhaari 3
+
+* Xaaskii ugu horreysay ee Nabiga (NNKH) waa tee?
++ Khadiija
+- Caa’isha
+- Xafsa
+- Sawda
+
+* Sannadka Hijrigu wuxuu ka kooban yahay imisa bilood?
++ 12
+- 10
+- 11
+- 13
+# Qur’aan 9:36
+
+* Bisha ugu horreysa sannadka Hijriga waa tee?
++ Muxarram
+- Safar
+- Ramadaan
+- Rajab
+
+* Khaliifkii labaad waa kee?
++ Cumar ibn Al-Khaddaab
+- Cali ibn Abii Daalib
+- Cusmaan ibn Caffaan
+- Abuu Bakar
+
+* Nabi Ciise wuxuu ka mid yahay rusushii Alle.
++ Run
+- Been
+# Qur’aan 4:171
+
+* Qibladii ugu horreysay ee Muslimiintu waxay ahayd xaggee?
++ Baytul-Maqdis
+- Maka
+- Madiina
+- Buurta Siinaay
+# Bukhaari 40
+
+* Suuradda aan Bismillaah ku bilaaban waa tee?
++ At-Tawba
+- An-Naml
+- Yaasiin
+- Al-Mulk
+
+* Dawaafka Kacbada waa imisa wareeg?
++ 7
+- 3
+- 5
+- 10
+# Bukhaari 1603
+
+* Aabbaha Nabi Muxammad (NNKH) magaciisu wuxuu ahaa Cabdullaahi.
++ Run
+- Been
+
+* Dagaalkii weynaa ee ugu horreeyay ee Muslimiinta waa kee?
++ Badar
+- Uxud
+- Khandaq
+- Xunayn
+
+* Muaddinkii ugu horreeyay Islaamka waa kee?
++ Bilaal ibn Rabaax
+- Salmaan Al-Faarisi
+- Abuu Hurayra
+- Zayd ibn Thaabit
+
+* Nabigu (NNKH) wuxuu ahaa imisa jir markii waxyigu u bilaabmay?
++ 40
+- 25
+- 30
+- 50
+# Bukhaari 3851
+
+* Nabigii la baray hadalka shimbiraha waa kee?
++ Sulaymaan
+- Daa’uud
+- Yuusuf
+- Muusa
+# Qur’aan 27:16
+
+* Sacyigu wuxuu u dhexeeyaa Safa iyo meeshee?
++ Marwa
+- Mina
+- Carafaat
+- Muzdalifa
+# Qur’aan 2:158
+
+* Sakada lacagtu waa boqolkiiba labaatan (20%).
++ Been
+- Run
+? Jawaabtu waa Been, sababtoo ah sakada lacagtu waa 2.5%. Fadlan hubi.
+
+* Kitaabka lagu soo dejiyay Nabi Ciise waa kee?
++ Injiil
+- Tawreed
+- Sabuur
+- Qur’aan
+# Qur’aan 5:46
+
+* Kitaabka lagu soo dejiyay Nabi Daa’uud waa kee?
++ Sabuur
+- Injiil
+- Tawreed
+- Qur’aan
+# Qur’aan 17:55
+
+* Khaliifkii saddexaad waa kee?
++ Cusmaan ibn Caffaan
+- Cali ibn Abii Daalib
+- Cumar ibn Al-Khaddaab
+- Mucaawiya
+
+* Masjidka Nabawiga wuxuu ku yaal Maka.
++ Been
+- Run
+
+* Suuradda ku magacaaban hooyada Nabi Ciise waa tee?
++ Maryam
+- An-Nisaa
+- Al-Qasas
+- Aal-Cimraan
+
+* Khaliifkii afraad waa kee?
++ Cali ibn Abii Daalib
+- Cusmaan ibn Caffaan
+- Mucaawiya
+- Cumar ibn Al-Khaddaab
+
+* Hijradii Madiina waxay dhacday sannadkee miilaadiga?
++ 622
+- 570
+- 610
+- 632
+
+* Nabigu (NNKH) wuxuu geeriyooday isagoo imisa jir ah?
++ 63
+- 60
+- 65
+- 70
+# Bukhaari 3536
+
+* Suuradda Bismillaahdu laba jeer ku jirto waa tee?
++ An-Naml
+- At-Tawba
+- Al-Baqara
+- Al-Israa
+# Qur’aan 27:30
+
+* Dagaalkii Uxud wuxuu dhacay sannadkii 3aad ee Hijriga.
++ Run
+- Been
+
+* Boqorkii Xabashida ee soo dhaweeyay Muslimiintii hijrooday waa kee?
++ Najaashi
+- Hiraql
+- Kisraa
+- Muqawqis
+
+* Suuradda ugu gaaban Qur’aanka waa tee?
++ Al-Kawthar
+- Al-Ikhlaas
+- An-Nasr
+- Al-Casr
+
+* Walaalkii Nabi Muusa ee nabiga ahaa waa kee?
++ Haaruun
+- Isxaaq
+- Zakariye
+- Yaxye
+# Qur’aan 19:53
+
+* Salaadda Janaasada ma laha rukuuc iyo sujuud.
++ Run
+- Been
+
+* Maalinta Carafa waa maalinta imisaad ee Dul-Xijja?
++ 9
+- 8
+- 10
+- 12
+
+== Adduunka ==
+
+* Sannadku wuxuu leeyahay imisa bilood?
++ 12
+- 10
+- 11
+- 24
+
+* Xayawaanka ugu weyn adduunka waa kee?
++ Nibiriga buluugga ah
+- Maroodiga
+- Wiyisha
+- Yaxaaska
+
+* Dhulku wuxuu ku wareegaa Qorraxda.
++ Run
+- Been
+
+* Xayawaanka ugu orodka badan dhulka waa kee?
++ Haramcad
+- Libaax
+- Faras
+- Deero
+
+* Hal maalin iyo habeen waa imisa saacadood?
++ 24
+- 12
+- 20
+- 48
+
+* Caaradu waxay leedahay imisa lugood?
++ 8
+- 6
+- 4
+- 10
+
+* Dhismahan xeebta ku yaal waxtarkiisu waa maxay?
++ Hagidda maraakiibta
+- Kaydinta biyaha
+- Beerista
+- Suuq
+@ laydh-badeed
+
+* Dabku si uu u gubto wuxuu u baahan yahay oksijiin.
++ Run
+- Been
+
+* Meeraha aan ku nool nahay waa kee?
++ Dhulka
+- Maaris
+- Dayaxa
+- Mushtari
+
+* Cayayaanka malabka sameeya waa kee?
++ Shinnida
+- Duqsiga
+- Kaneecada
+- Qudhaanjada
+
+* Biyuhu caadi ahaan waxay ku karaan imisa digrii Selsiyas?
++ 100
+- 50
+- 80
+- 200
+
+* Meeraha ugu weyn ee ku wareega Qorraxda waa kee?
++ Mushtari (Jupiter)
+- Dhulka
+- Maaris (Mars)
+- Saxal (Saturn)
+
+* Dayaxu wuxuu leeyahay iftiin isaga u gaar ah.
++ Been
+- Run
+
+* Qofka weyn caadi ahaan wuxuu leeyahay imisa ilig?
++ 32
+- 20
+- 28
+- 40
+
+* Xayawaanka ugu dheer adduunka waa kee?
++ Geriga
+- Maroodiga
+- Geela
+- Gorayada
+
+* Astaanta kiimikada ee biyuhu waa maxay?
++ H2O
+- CO2
+- O2
+- NaCl
+
+* Geelu kuruskiisa wuxuu ku kaydiyaa dufan.
++ Run
+- Been
+
+* Gaadiidkani wuxuu ku socdaa xaggee?
++ Badda
+- Cirka
+- Jidka tareenka
+- Lamadegaanka
+@ doon
+
+* Xubinta jirka dhiigga ku wareejisa waa tee?
++ Wadnaha
+- Sambabka
+- Beerka
+- Kelyaha
+
+* Koox kubadda cagta ah imisa ciyaartoy ayaa garoonka ku jira?
++ 11
+- 9
+- 10
+- 12
+
+* Meeraha Qorraxda ugu dhow waa kee?
++ Merkuri
+- Fiinas
+- Dhulka
+- Maaris
+
+* Qofkii ugu horreeyay ee dayaxa ku socda waa kee?
++ Neil Armstrong
+- Yuri Gagarin
+- Buzz Aldrin
+- John Glenn
+
+* Nibirigu waa nooc kalluun ah.
++ Been
+- Run
+
+* Jirka qofka weyn wuxuu leeyahay ku dhawaad imisa lafood?
++ 206
+- 106
+- 156
+- 306
+
+* Gaaska jirku uga baahan yahay hawada waa kee?
++ Oksijiin
+- Haydarojiin
+- Heeliyam
+- Kaarboon laba-oksaydh
+
+* Koobka Adduunka ee kubadda cagta waxaa la qabtaa dhowrkii sanoba mar?
++ 4
+- 2
+- 3
+- 5
+
+* Shimbirta ugu weyn adduunka waa tee?
++ Gorayada
+- Gorgorka
+- Digiiranka
+- Xuurka
+
+* Codku wuu ka dheereeyaa iftiinka.
++ Been
+- Run
+
+* Waxan cirka ku jira maxaa ka da’a?
++ Roob
+- Ciid
+- Qiiq
+- Iftiin
+@ daruur
+
+* Tooshka wax lagu eego ee xiddigaha loo isticmaalo waa maxay?
++ Teleskoob
+- Mikroskoob
+- Heerkulbeeg
+- Istetoskoob
+
+* Biyuhu waxay ku barafoobaan imisa digrii Selsiyas?
++ 0
+- 10
+- -10
+- 32
+
+* Qaybta geedka ee biyaha carrada ka nuugta waa tee?
++ Xididdada
+- Caleemaha
+- Ubaxa
+- Jirridda
+
+* Fiidmeertu waa shimbir.
++ Been
+- Run
+
+* Meeraha loo yaqaan Meeraha Cas waa kee?
++ Maaris (Mars)
+- Fiinas (Venus)
+- Saxal (Saturn)
+- Nebtuun
+
+* Ninka lagu xusuusto ikhtiraaca taleefanka waa kee?
++ Alexander Graham Bell
+- Thomas Edison
+- Isaac Newton
+- James Watt
+
+* Xubinta ugu weyn jirka bini’aadamka waa tee?
++ Maqaarka
+- Beerka
+- Maskaxda
+- Sambabka
+
+* Kala bar boqol waa imisa?
++ 50
+- 25
+- 40
+- 60
+
+* Hal kiiloomitir waa 100 mitir.
++ Been
+- Run
+
+* Geedkan midhihiisu waa maxay?
++ Timir
+- Muus
+- Cambe
+- Qare
+@ geed-timireed
+
+* Fitamiinka jirku ka samaysto iftiinka qorraxda waa kee?
++ Fitamiin D
+- Fitamiin A
+- Fitamiin C
+- Fitamiin K
+
+* Afka Isbaanishka waxaa asal ahaan laga keenay waddankee?
++ Isbaanishka
+- Talyaaniga
+- Baraasiil
+- Maksiko
+
+* Astaanta Olimbikadu waxay leedahay imisa giraangirood?
++ 5
+- 4
+- 6
+- 7
+
+* Saddexagalku wuxuu leeyahay afar gees.
++ Been
+- Run
+
+* Saynisyahankii qeexay sharciga cufisjiidka waa kee?
++ Isaac Newton
+- Charles Darwin
+- Marie Curie
+- Louis Pasteur
+
+* Fitamiinka ku badan liinta waa kee?
++ Fitamiin C
+- Fitamiin D
+- Fitamiin B12
+- Fitamiin K
+
+* Wadnaha bini’aadamku wuxuu leeyahay imisa qol?
++ 4
+- 2
+- 3
+- 6
+
+* Bengwiinku waa shimbir aan duuli karin.
++ Run
+- Been
+
+* Taaj Mahal wuxuu ku yaal waddankee?
++ Hindiya
+- Turkiga
+- Iiraan
+- Masar
+
+* Xarunta dhexe ee Qaramada Midoobay waxay ku taal magaaladee?
++ Niyuu Yoork
+- Jeneefa
+- Baariis
+- Landhan
+
+* Waxan waxaa inta badan laga helaa xaggee?
++ Xeebta badda
+- Buurta dusheeda
+- Kaynta
+- Lamadegaanka
+@ alaalaxay
+
+* Walaalihii sameeyay diyaaraddii matoorka lahayd ee ugu horreysay waa kuwee?
++ Walaalaha Wright
+- Walaalaha Grimm
+- Walaalaha Lumiere
+- Walaalaha Warner
+
+* Astaanta kiimikada ee dahabku waa maxay?
++ Au
+- Ag
+- Fe
+- Go
+
+* Shidaalku waa tamar aan weligeed dhammaanayn.
++ Been
+- Run
+
+* Darbiga Weyn ee caanka ah wuxuu ku yaal waddankee?
++ Shiinaha
+- Jabaan
+- Hindiya
+- Mongooliya
+
+* Munaaradda Eiffel waxay ku taal magaaladee?
++ Baariis
+- Rooma
+- Landhan
+- Berliin
+
+* Meeraha ku caan ah giraangiraha ku wareegsan waa kee?
++ Saxal (Saturn)
+- Maaris (Mars)
+- Dhulka
+- Merkuri
+
+* Ilmaha dhasha wuu ka lafo badan yahay qofka weyn.
++ Run
+- Been
+
+* Dagaalkii Labaad ee Adduunku wuxuu dhammaaday sannadkee?
++ 1945
+- 1918
+- 1939
+- 1950
+
+* Hal saacad waa imisa ilbiriqsi?
++ 3600
+- 60
+- 360
+- 6000
+
+* Dhirtu cuntadeeda waxay ka samaysataa biyo, hawo iyo maxay?
++ Iftiin
+- Cusbo
+- Dab
+- Bir
+
+* Dagaalkii Koowaad ee Adduunku wuxuu bilaabmay sannadkee?
++ 1914
+- 1905
+- 1918
+- 1939
+
+* Gaaska ay dhirtu hawada ka qaadato si ay cunto u samaysato waa kee?
++ Kaarboon laba-oksaydh
+- Oksijiin
+- Heeliyam
+- Haydarojiin
+
+* Qorraxdu waa xiddig.
++ Run
+- Been
+
+* Aragtida ‘Relativity’ waxaa caan ku noqday saynisyahankee?
++ Albert Einstein
+- Galileo Galilei
+- Nikola Tesla
+- Isaac Newton
+
+* Xarunta Midowga Afrika waxay ku taal magaaladee?
++ Addis Ababa
+- Nayroobi
+- Qaahira
+- Abuuja
+
+* Unugyada dhiigga ee jirka cudurrada ka difaaca waa kuwee?
++ Unugyada cad
+- Unugyada cas
+- Unugyada maqaarka
+- Unugyada lafaha
+
+* Oktobasku wuxuu leeyahay saddex wadne.
++ Run
+- Been
+
+* Qaybta kombiyuutarka loo yaqaan maskaxda waa tee?
++ CPU
+- Shaashadda
+- Kiiboodhka
+- Madbacadda
+
+* Markabkii Titanic wuxuu degay sannadkee?
++ 1912
+- 1902
+- 1922
+- 1935
+
+* Xoogga korontada (danabka) waxaa lagu cabbiraa maxay?
++ Volt
+- Litir
+- Mitir
+- Kiilogaraam
+
+* Nelson Mandela wuxuu madaxweyne ka noqday waddankee?
++ Koonfur Afrika
+- Nayjeeriya
+- Kenya
+- Gaana
+
+* Saynisyahankii helay dawada Benisiliin waa kee?
++ Alexander Fleming
+- Louis Pasteur
+- Marie Curie
+- Robert Koch
+
+* Fiinas (Venus) waa meeraha ugu kulul ee ku wareega Qorraxda.
++ Run
+- Been
+
+* Walaxda jirka ee sidda macluumaadka hiddaha waa tee?
++ DNA
+- Insulin
+- Kaalshiyam
+- Fitamiin C
+
+* Gaaska ugu badan hawada Dhulka waa kee?
++ Naytarojiin
+- Oksijiin
+- Kaarboon laba-oksaydh
+- Haydarojiin
+
+* Qofkii ugu horreeyay ee hawada sare taga waa kee?
++ Yuri Gagarin
+- Neil Armstrong
+- Alan Shepard
+- John Glenn
+
+* Dheemantu waxay ka samaysan tahay kaarboon.
++ Run
+- Been
+
+* Xisaabyahankii Muslimka ahaa ee aljebrada caanka ku ahaa waa kee?
++ Al-Khawaarizmi
+- Ibnu Siinaa
+- Ibnu Baduuta
+- Al-Idriisi
+
+* Biyaha saafiga ah pH-goodu waa imisa?
++ 7
+- 1
+- 10
+- 14
+
+* Iftiinku ilbiriqsigii wuxuu socdaa ku dhawaad imisa kiiloomitir?
++ 300,000
+- 3,000
+- 30,000
+- 1,000
+
+== Dhaqan ==
+
+* Calankan waa kan waddankee?
++ Soomaaliya
+- Jabuuti
+- Kenya
+- Itoobiya
+@ calan-soomaaliya
+
+* Midabada calanka Soomaaliya waa kuwee?
++ Buluug iyo caddaan
+- Cagaar iyo caddaan
+- Casaan iyo madow
+- Buluug iyo casaan
+
+* Gurigan dhaqameed magaciisu waa maxay?
++ Aqal Soomaali
+- Daar
+- Qalcad
+- Dugsi
+@ aqal
+
+* Xiddigta calanka Soomaaliya waxay leedahay shan gees.
++ Run
+- Been
+
+* Xoolahee baa loo yaqaan markabka lamadegaanka?
++ Geela
+- Lo’da
+- Fardaha
+- Idaha
+
+* Cunto Soomaaliyeed oo quraac caan ah waa tee?
++ Canjeero
+- Suushi
+- Biitsa
+- Taako
+
+* Soomaaliya waxay sannad walba u dabbaaldegtaa midnimada maalintee?
++ 1da Luulyo
+- 1da Janaayo
+- 21ka Abriil
+- 10ka Diseembar
+
+* Af-Soomaaliga maanta waxaa lagu qoraa farta Laatiinka.
++ Run
+- Been
+
+* Xoolahani waa maxay?
++ Ido
+- Lo’
+- Geel
+- Fardo
+@ ido
+
+* Geela ilmihiisa yar maxaa la yiraahdaa?
++ Nirig
+- Weyl
+- Waxar
+- Darmaan
+
+* Lo’da ilmaheeda maxaa la yiraahdaa?
++ Weyl
+- Nirig
+- Nayl
+- Darmaan
+
+* Riyaha ilmahooda maxaa la yiraahdaa?
++ Waxar
+- Nirig
+- Weyl
+- Darmaan
+
+* Geela dheddig ee qaangaarka ah maxaa la yiraahdaa?
++ Hal
+- Awr
+- Sac
+- Lax
+
+* Xalwadu waa cunto macaan.
++ Run
+- Been
+
+* Dharka dhexda lagu xirto ee raggu caanka ku yihiin waa kee?
++ Macawiis
+- Guntiino
+- Dirac
+- Garbasaar
+
+* Dharka dhaqanka ee haweenku garabka ku xirtaan waa kee?
++ Guntiino
+- Macawiis
+- Surwaal
+- Koofi
+
+* Soomaaliya waxay xorowday sannadkee?
++ 1960
+- 1950
+- 1969
+- 1977
+
+* Dhaantadu waa nooc cunto ah.
++ Been
+- Run
+
+* Geedkan dushiisu fidsan tahay, qodxana leh, waa kee?
++ Qansax
+- Timir
+- Qumbe
+- Muus
+@ qansax
+? Sawirku waa geed qansax u eg. Hubi in magacani ku habboon yahay.
+
+* Dhiisha waxaa dhaqan ahaan lagu shubtaa maxay?
++ Caano
+- Bariis
+- Malab
+- Dahab
+
+* Weelka caanaha lagu lulo waa kee?
++ Haan
+- Mooye
+- Dheri
+- Xeero
+
+* Ninkii naqshadeeyay calanka Soomaaliya waa kee?
++ Maxamed Cawaale Liibaan
+- Aadan Cabdulle Cismaan
+- Cismaan Yuusuf Keenadiid
+- Cabdullaahi Qarshe
+
+* Farta Soomaaliga ee Laatiinka ah si rasmi ah waxaa loo qaatay sannadkee?
++ 1972
+- 1960
+- 1954
+- 1991
+
+* Calanka Soomaaliya waxaa markii ugu horreysay la taagay 12ka Oktoobar 1954.
++ Run
+- Been
+
+* Madaxweynihii ugu horreeyay Soomaaliya waa kee?
++ Aadan Cabdulle Cismaan
+- Maxamed Siyaad Barre
+- Cabdirashiid Cali Sharmaarke
+- Cali Mahdi Maxamed
+
+* Xilliga roobka badan ee sannadka cusub ka bilowdo waa kee?
++ Gu’
+- Xagaa
+- Dayr
+- Jiilaal
+
+* Xilliga u dhexeeya Gu’ga iyo Dayrta waa kee?
++ Xagaa
+- Jiilaal
+- Kaliil
+- Barwaaqo
+
+* Jiilaalku waa xilli roobaad.
++ Been
+- Run
+
+* Aqalkan dhaqan ahaan yaa dhisa?
++ Haweenka
+- Carruurta
+- Nabaddoonada
+- Kalluumaysatada
+@ aqal
+
+* Ciyaar dhaqameed Soomaaliyeed waa tee?
++ Dhaanto
+- Tango
+- Saalsa
+- Baale
+
+* Hoggaamiyihii Daraawiishta waa kee?
++ Sayid Maxamed Cabdulle Xasan
+- Aadan Cabdulle Cismaan
+- Axmed Gurey
+- Maxamed Siyaad Barre
+
+* Halyeeydii SYL ee lagu dilay Muqdisho 1948 waa tee?
++ Xaawo Taako
+- Carraweelo
+- Dhegdheer
+- Magool
+
+* Ururkii SYL waxaa la aasaasay sannadkee?
++ 1943
+- 1930
+- 1954
+- 1960
+
+* Xabagta udgoon ee Soomaaliya adduunka u dhoofiso waa tee?
++ Foox
+- Kookaha
+- Bun
+- Shaah
+
+* Dayrtu waa xilli roobaad.
++ Run
+- Been
+
+* Fannaankii loogu magac daray Boqorkii Codka waa kee?
++ Maxamed Suleymaan Tubeec
+- Cabdullaahi Qarshe
+- Xasan Aadan Samatar
+- Axmed Naaji
+
+* Sheeko-xariirta naagta dadka cunta magaceedu waa maxay?
++ Dhegdheer
+- Carraweelo
+- Xaawo Taako
+- Magool
+
+* Boqoraddii ragga ka talin jirtay ee sheekooyinka Soomaalida waa tee?
++ Carraweelo
+- Dhegdheer
+- Bilqiis
+- Xaawo Taako
+
+* Dhammee maahmaahda: Aqoon la’aan waa ...
++ iftiin la’aan
+- biyo la’aan
+- cunto la’aan
+- guri la’aan
+
+* Carraweelo waxay ahayd nin.
++ Been
+- Run
+
+* Dhammee maahmaahda: Gacmo wada jir bay wax ku ...
++ gooyaan
+- cunaan
+- qoraan
+- iibiyaan
+
+* Dhammee maahmaahda: Nabad iyo ...
++ caano
+- colaad
+- biyo
+- dahab
+
+* Abwaankii Hadraawi magaciisa saxda ah waa kee?
++ Maxamed Ibraahim Warsame
+- Maxamed Cawaale Liibaan
+- Cabdi Bile Cabdi
+- Nuuradiin Faarax
+
+* Taallada Xaawo Taako waxay ku taal magaaladee?
++ Muqdisho
+- Hargeysa
+- Kismaayo
+- Boosaaso
+
+* Socdaalihii Ibnu Baduuta wuxuu 1331 booqday magaaladee Soomaaliyeed?
++ Muqdisho
+- Garoowe
+- Gaalkacyo
+- Baydhabo
+
+* Laas Geel waa goob leh sawirro qadiimi ah.
++ Run
+- Been
+
+* Laas Geel waxay u dhow dahay magaaladee?
++ Hargeysa
+- Muqdisho
+- Kismaayo
+- Baydhabo
+
+* Dhaqan ahaan yaa khilaafaadka geedka hoostiisa ku xalliya?
++ Odayaasha
+- Carruurta
+- Ganacsatada
+- Kalluumaysatada
+
+* Hilibka la qalajiyo ee subagga lagu kaydiyo waa kee?
++ Muqmad
+- Malawax
+- Xalwo
+- Canjeero
+
+* Muqmadka waxaa laga sameeyaa muus.
++ Been
+- Run
+
+* Masaaridii hore dhulka udgoonka laga keeno waxay u yiqiinneen maxay?
++ Bunt
+- Baabil
+- Kartaaj
+- Rooma
+? Taariikhyahannadu waxay u badan yihiin in Bunt ku taallay Geeska Afrika.
+
+* Gobollada waqooyi waxay Ingiriiska ka xoroobeen goorma?
++ 26ka Juun 1960
+- 1da Luulyo 1950
+- 12ka Oktoobar 1954
+- 21ka Oktoobar 1969
+
+* Koonfurta Soomaaliya waxaa gumaysan jiray waddankee?
++ Talyaaniga
+- Ingiriiska
+- Faransiiska
+- Jarmalka
+
+* Buraanburka dhaqan ahaan yaa tiriya?
++ Haweenka
+- Ragga
+- Carruurta
+- Askarta
+
+* Soomaaliya waxay Jaamacadda Carabta ku biirtay 1974.
++ Run
+- Been
+
+* Qoraagii sheekada ‘Aqoondarro waa u nacab jacayl’ waa kee?
++ Faarax M. J. Cawl
+- Nuuradiin Faarax
+- Hadraawi
+- Cismaan Yuusuf Keenadiid
+
+* Heesta ‘Qolobaa Calankeed’ waxaa alifay fannaankee?
++ Cabdullaahi Qarshe
+- Maxamed Suleymaan Tubeec
+- Hadraawi
+- Xasan Aadan Samatar
+
+* Astaanta qaranka Soomaaliya waxaa ku yaal laba xayawaan. Waa maxay?
++ Shabeello
+- Libaaxyo
+- Geel
+- Gorgorro
+
+* Qoraaga Soomaaliyeed ee sheekooyinkiisa Ingiriisiga caanka ku noqday waa kee?
++ Nuuradiin Faarax
+- Hadraawi
+- Cabdi Bile
+- Aadan Cabdulle Cismaan
+
+* Faraska ilmihiisa waxaa la yiraahdaa nirig.
++ Been
+- Run
+
+* Orodyahankii Soomaaliyeed ee 1987 ku guuleystay 1500 mitir ee adduunka waa kee?
++ Cabdi Bile
+- Mo Faarax
+- Axmed Gurey
+- Samiya Yuusuf
+
+* Dagaalkii Soomaaliya iyo Itoobiya ee Ogaadeen wuxuu bilaabmay sannadkee?
++ 1977
+- 1960
+- 1969
+- 1991
+
+* Hoggaamiyihii Saldanaddii Cadal ee qarnigii 16aad waa kee?
++ Axmed Gurey
+- Sayid Maxamed
+- Ibnu Baduuta
+- Cumar Samatar
+
+* Kacaankii milatarigu wuxuu Soomaaliya ka dhacay Oktoobar 1969.
++ Run
+- Been
+
+* Magaalada qadiimiga ah ee Saylac waxay ku taal gobolkee?
++ Awdal
+- Bari
+- Mudug
+- Gedo
+
+* Qaalintu waa maxay?
++ Hal yar oo aan weli dhalin
+- Awr weyn
+- Sac caano leh
+- Faras orod badan
+
+* Gobolka ku caan ah beeraha muuska waa kee?
++ Shabeellaha Hoose
+- Sanaag
+- Bari
+- Awdal
+
+* Xilliga qalalan ee Dayrta ka dambeeya waa kee?
++ Jiilaal
+- Gu’
+- Xagaa
+- Barwaaqo
+
+* Farta Cismaaniyada waxaa hindisay Cismaan Yuusuf Keenadiid.
++ Run
+- Been
+
+* Madaxweynihii Soomaaliya ee la dilay Oktoobar 1969 waa kee?
++ Cabdirashiid Cali Sharmaarke
+- Aadan Cabdulle Cismaan
+- Maxamed Siyaad Barre
+- Cali Mahdi Maxamed

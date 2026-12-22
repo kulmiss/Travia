@@ -1,0 +1,45 @@
+using System;
+using System.IO;
+using Travia.Core;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+
+namespace Travia
+{
+    /// <summary>Starts the game and holds its parts together. There is no scene to set up: everything is made here.</summary>
+    public sealed class App : MonoBehaviour
+    {
+        public Progress P { get; private set; } public QuestionBank Bank { get; private set; } public World World { get; private set; } public Sound Sound { get; private set; } public Screens Screens { get; private set; } public UIDocument Doc { get; private set; }
+        /// <summary>Tests set this to keep the player's real progress out of the way.</summary>
+        public static string SaveFile; public static Func<DateTime> Clock = () => DateTime.Now; public static int Today => Journey.DayNumber(Clock());
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] static void Begin() { if (FindAnyObjectByType<App>() == null && !Application.isBatchMode) new GameObject("Travia").AddComponent<App>(); }
+
+        void Awake()
+        {
+            DontDestroyOnLoad(gameObject); Application.targetFrameRate = 60; Input.backButtonLeavesApp = false;
+            Words.Read(Resources.Load<TextAsset>("Text/qoraallo").text); Bank = QuestionBank.Read(Resources.Load<TextAsset>("Text/suaalo").text, Pictures.Names()); foreach (var p in Bank.Problems) Debug.LogWarning("suaalo.txt: " + p);
+            P = new Progress(Load()); World = new GameObject("World").AddComponent<World>(); World.transform.SetParent(transform, false); World.Build(); World.Camel.Dress(P.D.outfit); Sound = gameObject.AddComponent<Sound>(); Sound.Set(P.D);
+            Doc = gameObject.AddComponent<UIDocument>(); Doc.panelSettings = Resources.Load<PanelSettings>("Ui/Panel"); Screens = new Screens(this, Doc.rootVisualElement); int saved = P.CheckStreak(Today); Screens.Start(); if (saved > 0) Screens.Toast(Words.T("streak.saved")); Save();
+        }
+        void Update()
+        {
+            float dt = Time.unscaledDeltaTime; World.Tick(dt); Screens.Tick(Mathf.Min(dt, 1)); if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Screens.Back();
+        }
+        void OnApplicationPause(bool away) { if (Screens == null) return; if (away) Save(); else { P.CheckStreak(Today); Phone.Remind(P.D, Today); } }
+        void OnApplicationQuit() { if (P != null) Save(); }
+
+        // ---------- saving ----------
+        static string FilePath => SaveFile ?? Path.Combine(Application.persistentDataPath, "travia.json");
+        static PlayerData Load()
+        {
+            foreach (var f in new[] { FilePath, FilePath + ".bak" }) try { if (File.Exists(f)) { var d = JsonUtility.FromJson<PlayerData>(File.ReadAllText(f)); if (d != null) return d; } } catch (Exception e) { Debug.LogWarning("Save file: " + e.Message); }
+            return new PlayerData();
+        }
+        public void Save()
+        {
+            try { string f = FilePath, tmp = f + ".new"; File.WriteAllText(tmp, JsonUtility.ToJson(P.D)); if (File.Exists(f)) { File.Copy(f, f + ".bak", true); File.Delete(f); } File.Move(tmp, f); } catch (Exception e) { Debug.LogWarning("Saving: " + e.Message); }
+        }
+    }
+}

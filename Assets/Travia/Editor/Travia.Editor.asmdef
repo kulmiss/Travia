@@ -1,0 +1,1 @@
+{ "name": "Travia.Editor", "rootNamespace": "Travia.EditorTools", "references": ["Travia.Core", "Travia.App", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"], "includePlatforms": ["Editor"], "autoReferenced": true }
