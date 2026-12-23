@@ -156,9 +156,9 @@
 - Hindiya
 - Iiraan
 
-* Istanbuul waa magaalo-madaxda Turkiga.
-+ Been
-- Run
+* Dhulbaraha (khadka Dhulka u qaybiya laba) wuxuu maraa Kenya.
++ Run
+- Been
 
 * Labada webi ee ugu waaweyn Soomaaliya waa kuwee?
 + Jubba iyo Shabeelle
@@ -197,9 +197,9 @@
 - Naabuli
 - Turiin
 
-* Dhulbaraha (khadka Dhulka u qaybiya laba) wuxuu maraa Kenya.
-+ Run
-- Been
+* Istanbuul waa magaalo-madaxda Turkiga.
++ Been
+- Run
 
 * Calankan waa kan waddankee?
 + Talyaaniga
@@ -1590,9 +1590,9 @@
 - cunto la’aan
 - guri la’aan
 
-* Carraweelo waxay ahayd nin.
-+ Been
-- Run
+* Laas Geel waa goob leh sawirro qadiimi ah.
++ Run
+- Been
 
 * Dhammee maahmaahda: Gacmo wada jir bay wax ku ...
 + gooyaan
@@ -1624,9 +1624,9 @@
 - Gaalkacyo
 - Baydhabo
 
-* Laas Geel waa goob leh sawirro qadiimi ah.
-+ Run
-- Been
+* Carraweelo waxay ahayd nin.
++ Been
+- Run
 
 * Laas Geel waxay u dhow dahay magaaladee?
 + Hargeysa
@@ -1646,9 +1646,9 @@
 - Xalwo
 - Canjeero
 
-* Muqmadka waxaa laga sameeyaa muus.
-+ Been
-- Run
+* Soomaaliya waxay Jaamacadda Carabta ku biirtay 1974.
++ Run
+- Been
 
 * Masaaridii hore dhulka udgoonka laga keeno waxay u yiqiinneen maxay?
 + Bunt
@@ -1675,9 +1675,9 @@
 - Carruurta
 - Askarta
 
-* Soomaaliya waxay Jaamacadda Carabta ku biirtay 1974.
-+ Run
-- Been
+* Muqmadka waxaa laga sameeyaa muus.
++ Been
+- Run
 
 * Qoraagii sheekada ‘Aqoondarro waa u nacab jacayl’ waa kee?
 + Faarax M. J. Cawl

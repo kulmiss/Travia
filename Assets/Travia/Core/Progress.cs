@@ -14,7 +14,7 @@ namespace Travia.Core
 
     public sealed class Outfit { public string Id, Icon, Tint; public int Price; public string Key => "outfit." + Id; }
     public sealed class Badge { public string Id, Icon; public int Goal; public Func<PlayerData, int> Have; public string Key => "badge." + Id; public int Now(PlayerData d) => Math.Max(0, Math.Min(Goal, Have(d))); }
-    public struct RoundResult { public Mode Mode; public int Level, Score, Total, Xp, Coins, Stars, Streak; public bool Won, Record, NewLevel, LevelUp, AlreadyDone; }
+    public struct RoundResult { public Mode Mode; public int Level, Score, Total, Xp, Coins, Stars, Streak, LevelsUp; public bool Won, Record, NewLevel, AlreadyDone; public bool LevelUp => LevelsUp > 0; }
     public enum Buy { Done, TooFewCoins, Owned }
 
     /// <summary>Coins, points, days in a row, badges and outfits.</summary>
@@ -43,13 +43,14 @@ namespace Travia.Core
         public static int XpFor(int playerLevel) => Math.Min(1000, 100 + 100 * playerLevel);
         public static (int level, int into, int need) PlayerLevel(int xp) { int l = 1; while (xp >= XpFor(l)) { xp -= XpFor(l); l++; } return (l, xp, XpFor(l)); }
         public bool Finished => D.level >= Journey.Levels; public int Current => Math.Min(D.level, Journey.Levels - 1); public int TotalStars { get { int n = 0; foreach (int s in D.stars) n += s; return n; } }
-        bool AddXp(int n) { int a = PlayerLevel(D.xp).level; D.xp += n; if (PlayerLevel(D.xp).level == a) return false; D.coins += CoinsLevelUp; return true; }
+        /// <summary>Adds points and pays for each new player level. Returns how many levels were gained.</summary>
+        int AddXp(int n) { int a = PlayerLevel(D.xp).level; D.xp += n; int up = PlayerLevel(D.xp).level - a; D.coins += up * CoinsLevelUp; return up; }
 
         // ---------- end of a round ----------
         public RoundResult Finish(Session s, int today)
         {
             if (s.Mode == Mode.Daily && s.Day > 0) today = s.Day; // begun before midnight, finished after it: it belongs to the day it began
-            var r = new RoundResult { Mode = s.Mode, Level = s.Level, Score = s.Score, Total = s.Index, Xp = s.Score * XpRight, Won = !s.Lost, Stars = s.Stars }; D.right += s.Score; if (s.Mode == Mode.Guide) { r.LevelUp = AddXp(r.Xp); return r; } D.played++;
+            var r = new RoundResult { Mode = s.Mode, Level = s.Level, Score = s.Score, Total = s.Index, Xp = s.Score * XpRight, Won = !s.Lost, Stars = s.Stars }; D.right += s.Score; if (s.Mode == Mode.Guide) { r.LevelsUp = AddXp(r.Xp); return r; } D.played++;
             switch (s.Mode)
             {
                 case Mode.Level:
@@ -58,16 +59,18 @@ namespace Travia.Core
                     if (s.Score == s.Total) D.perfect++; if (s.Level == D.level) { D.level++; r.NewLevel = true; } break;
                 case Mode.Rush: r.Coins = s.Score * 2; r.Record = s.Score > D.bestRush; if (r.Record) D.bestRush = s.Score; break;
                 case Mode.Endless: r.Coins = s.Score * 2; r.Won = true; r.Record = s.Score > D.bestEndless; if (r.Record) D.bestEndless = s.Score; break;
-                case Mode.Daily: if (D.lastDay == today) { r.AlreadyDone = true; r.Xp = 0; D.right -= s.Score; } else { r.Coins = CoinsDaily; CountDay(today); } break;
+                case Mode.Daily: if (DoneToday(today)) { r.AlreadyDone = true; r.Xp = 0; D.right -= s.Score; } else { r.Coins = CoinsDaily; CountDay(today); } break;
             }
-            D.coins += r.Coins; r.LevelUp = AddXp(r.Xp); r.Streak = D.streak; return r;
+            D.coins += r.Coins; r.LevelsUp = AddXp(r.Xp); r.Streak = D.streak; return r;
         }
 
         // ---------- days in a row ----------
-        public bool DoneToday(int today) => D.lastDay == today;
+        /// <summary>Also true when the player flew west and it is yesterday again.</summary>
+        public bool DoneToday(int today) => D.lastDay == today || D.lastDay == today + 1;
         /// <summary>Call when the game opens: missed days cost a streak saver each, or end the row. Returns how many savers were used.</summary>
         public int CheckStreak(int today)
         {
+            if (D.lastDay > today + 1) D.lastDay = today - 1; // the clock of the phone was wrong and is right again
             if (D.streak == 0 || D.lastDay < 0) return 0; int missed = today - D.lastDay - 1; if (missed <= 0) return 0;
             if (missed <= D.savers) { D.savers -= missed; D.lastDay = today - 1; return missed; } D.streak = 0; return 0;
         }

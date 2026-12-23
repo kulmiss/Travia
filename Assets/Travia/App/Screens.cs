@@ -80,8 +80,9 @@ namespace Travia
         {
             Show("map"); _dayShown = App.Today; if (_badges.Count > 0) { NewBadge(_badges.Dequeue()); return; } W.ShowMap(D.level, D.stars, _walkFrom); _walkFrom = -1; _shownRegion = -1; int l = P.Current;
             _ui.Add(Box("row", Chip("fire", D.streak, "fire"), Chip("coin", D.coins, "coin"), Gap(), Round("gear", () => Options(Map)))); _ui.Add(_regionTag = Box("region", Text("", "a"), Text("", "b")));
-            var m = Box("modes"); m.Add(ModeButton("m0", "bolt", T("rush.short"), Rush)); var day = ModeButton("m1", "day", T("daily.short"), Daily); if (!P.DoneToday(App.Today)) day.Add(Box("dot")); m.Add(day); m.Add(ModeButton("m2", "inf", T("endless.short"), Endless)); _ui.Add(m); _ui.Add(Gap()); _ui.Add(Main(T("common.level", l + 1), () => OpenLevel(l), null, "play")); _ui.Add(Nav("map")); Settle(true);
+            var m = Box("modes"); m.Add(ModeButton("m0", "bolt", T("rush.short"), Rush)); var day = ModeButton("m1", "day", T("daily.short"), Daily); if (!P.DoneToday(App.Today)) day.Add(Box("dot")); m.Add(day); m.Add(ModeButton("m2", "inf", T("endless.short"), Endless)); _ui.Add(m); _ui.Add(Gap()); _ui.Add(Main(T("common.level", l + 1), () => OpenLevel(l), null, "play")); _ui.Add(Nav("map")); NameRegion(); Settle(true);
         }
+        void NameRegion() { var r = Journey.RegionOf(W.At); if (r.Index == _shownRegion) return; _shownRegion = r.Index; ((Label)_regionTag[0]).text = T(r.Key); ((Label)_regionTag[1]).text = T("subject." + (int)r.Subject); }
         Button ModeButton(string css, string icon, string text, Action a) => Tap("mode " + css, () => { Click(); a(); }, new Icon(icon, 28), Text(text));
         void OpenLevel(int i)
         {
@@ -142,7 +143,7 @@ namespace Travia
         public void Tick(float dt)
         {
             if (Screen.safeArea != _safeArea) { Margins(); Settle(true); }
-            if (Now == "map" && _regionTag != null) { var r = Journey.RegionOf(W.At); if (r.Index != _shownRegion) { _shownRegion = r.Index; ((Label)_regionTag[0]).text = T(r.Key); ((Label)_regionTag[1]).text = T("subject." + (int)r.Subject); } }
+            if (Now == "map" && _regionTag != null) NameRegion();
             if (Now != "quiz" || S == null || S.Finished || HasSheet) return; bool ended = S.Tick(dt); if (_clock != null && _clock.Show(S.Left, S.Max) && !S.Locked) _app.Sound.Play("tap", .35f, 1.5f); if (ended) { if (S.Finished) Finish(); else Answered(false); return; } if (_nextIn > 0 && (_nextIn -= dt) <= 0) Next();
         }
 
@@ -150,7 +151,7 @@ namespace Travia
         void Finish()
         {
             int today = App.Today; _last = P.Finish(S, today); P.CheckStreak(today); foreach (var b in P.NewBadges()) _badges.Enqueue(b); _app.Save(); if (S.Mode == Mode.Guide) { Name(); return; } if (S.Mode == Mode.Daily) Phone.Remind(D, today); if (S.Mode == Mode.Level) { if (_last.NewLevel) _walkFrom = S.Level; if (_last.Won) Done(); else Over(); } else Tally();
-            if (_last.LevelUp) _root.schedule.Execute(() => Toast(T("done.levelup", Progress.PlayerLevel(D.xp).level, Progress.CoinsLevelUp))).StartingIn(1200);
+            if (_last.LevelUp) _root.schedule.Execute(() => Toast(T("done.levelup", Progress.PlayerLevel(D.xp).level, Progress.CoinsLevelUp * _last.LevelsUp))).StartingIn(1200);
         }
         VisualElement XpBar() { var (l, into, need) = Progress.PlayerLevel(D.xp); var fill = Box("in"); fill.style.width = Length.Percent(0); fill.schedule.Execute(() => fill.style.width = Length.Percent(100f * into / need)).StartingIn(60); return Box(null, Box("xp", Text(T("player.level", l)), Text(T("player.xp", into, need), "sub")), Box("bar", fill)); }
         void Cheer() { W.Party(); _app.Sound.Play("win"); Phone.Buzz(D, false); }

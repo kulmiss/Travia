@@ -98,6 +98,9 @@ namespace Travia.Tests
                 }
             }
         }
+        [Test] public void EveryNewPlayerLevelIsPaid() { var s = new Session(Mode.Endless, Bank(), 5); for (int i = 0; i < 60; i++) Right(s); s.Stop(); var p = new Progress(new PlayerData { coins = 0 }); var r = p.Finish(s, 1); Assert.AreEqual(2, r.LevelsUp); Assert.AreEqual(3, Progress.PlayerLevel(600).level); Assert.AreEqual(120 + 2 * Progress.CoinsLevelUp, p.D.coins); }
+        [Test] public void FlyingWestDoesNotCountADayTwice() { var p = new Progress(new PlayerData()); Day(p, 10); Assert.IsTrue(p.DoneToday(9)); Day(p, 9); Assert.AreEqual(1, p.D.streak); Assert.AreEqual(10, p.D.lastDay); Day(p, 11); Assert.AreEqual(2, p.D.streak); }
+        [Test] public void AWrongClockDoesNotLockTheDailyQuiz() { var p = new Progress(new PlayerData()); Day(p, 4000); p.CheckStreak(100); Assert.IsFalse(p.DoneToday(100)); Day(p, 100); Assert.AreEqual(2, p.D.streak); Assert.AreEqual(100, p.D.lastDay); }
         [Test] public void DaysInARowCount() { var p = new Progress(new PlayerData { coins = 0 }); Day(p, 10); Day(p, 11); Assert.AreEqual(2, p.D.streak); Assert.IsTrue(p.DoneToday(11)); int c = p.D.coins; Day(p, 11); Assert.AreEqual(2, p.D.streak); Assert.AreEqual(c, p.D.coins); }
         [Test] public void AMissedDayEndsTheRow() { var p = new Progress(new PlayerData()); Day(p, 10); Assert.AreEqual(0, p.CheckStreak(11)); Assert.AreEqual(1, p.D.streak); p.CheckStreak(12); Assert.AreEqual(0, p.D.streak); Day(p, 12); Assert.AreEqual(1, p.D.streak); }
         [Test] public void ASaverKeepsTheRow() { var p = new Progress(new PlayerData { savers = 1 }); Day(p, 10); Assert.AreEqual(1, p.CheckStreak(12)); Assert.AreEqual(0, p.CheckStreak(12)); Day(p, 12); Assert.AreEqual(2, p.D.streak); Assert.AreEqual(0, p.D.savers); }

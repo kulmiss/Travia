@@ -23,9 +23,13 @@ namespace Travia
             P = new Progress(Load()); World = new GameObject("World").AddComponent<World>(); World.transform.SetParent(transform, false); World.Build(); World.Camel.Dress(P.D.outfit); Sound = gameObject.AddComponent<Sound>(); Sound.Set(P.D);
             Doc = gameObject.AddComponent<UIDocument>(); Doc.panelSettings = Resources.Load<PanelSettings>("Ui/Panel"); Screens = new Screens(this, Doc.rootVisualElement); int saved = P.CheckStreak(Today); Screens.Start(); if (saved > 0) Screens.Toast(Words.T("streak.saved")); Save();
         }
+        // An action hears every keyboard, and also a press and release within one frame, as the back gesture sends them.
+        InputAction _back; bool _goBack;
+        void OnEnable() { _back = new InputAction("Back", InputActionType.Button, "<Keyboard>/escape"); _back.performed += _ => _goBack = true; _back.Enable(); }
+        void OnDisable() { _back?.Dispose(); _back = null; }
         void Update()
         {
-            float dt = Time.unscaledDeltaTime; World.Tick(dt); Screens.Tick(Mathf.Min(dt, 1)); KeepSmooth(dt); if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Screens.Back();
+            float dt = Time.unscaledDeltaTime; World.Tick(dt); Screens.Tick(Mathf.Min(dt, 1)); KeepSmooth(dt); if (_goBack) { _goBack = false; Screens.Back(); }
         }
         float _slow; int _frames, _step;
         /// <summary>When a phone cannot keep up, the 3D picture gets a little less sharp. Texts stay sharp.</summary>

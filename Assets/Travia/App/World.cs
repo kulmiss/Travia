@@ -144,15 +144,17 @@ namespace Travia
         public void ShowMap(int level, IReadOnlyList<int> stars, int from = -1)
         {
             bool was = OnMap; OnMap = true; _level = level; PaintNodes(stars); _map.gameObject.SetActive(true); _stage.gameObject.SetActive(false); Shader.SetGlobalVector("_TraviaFog", new Vector4(24, 50, Curve, 0)); Camel.Root.gameObject.SetActive(true); Camel.Root.SetParent(_scroller, false); Camel.Root.localScale = Vector3.one * .8f; int i = Mathf.Min(level, N - 1);
-            if (from >= 0 && from < i) { _walk = (from, i, 0); Camel.Act(Mood.Walk); } else { _walk = null; Camel.Root.localPosition = StandAt(i); Camel.Root.localRotation = Shapes.Turn(0, -Rest(i), 0); if (!was) _scroll = i * Gap + Home; Camel.Act(Mood.Idle); } _speed = 0; _w = 0;
+            if (from >= 0 && from < i) { _walk = (from, i, 0); Camel.Act(Mood.Walk); } else { _walk = null; Camel.Root.localPosition = StandAt(i); Camel.Root.localRotation = Shapes.Turn(0, -Rest(i), 0); if (!was) _scroll = i * Gap + Home; Camel.Act(Mood.Idle); } _speed = 0; Ready();
         }
         public void ShowStage(StageView v)
         {
             bool jump = OnMap || !_stage.gameObject.activeSelf || v.Region != _view.Region; OnMap = false; _view = v; _spin = v.Turn; _map.gameObject.SetActive(false); _stage.gameObject.SetActive(true); Shader.SetGlobalVector("_TraviaFog", new Vector4(24, 60, Curve, 0)); Camel.Root.SetParent(_stage, false); Camel.Root.localScale = Vector3.one; Camel.Root.localPosition = new Vector3(0, v.Podium ? .24f : .05f, 0); Camel.Root.gameObject.SetActive(v.Show == null);
             _podium.gameObject.SetActive(v.Podium); for (int i = 0; i < 4; i++) _places[i].gameObject.SetActive(i == v.Region);
             if (_showName != v.Show) { if (_show) { foreach (var f in _show.GetComponentsInChildren<Renderer>()) if (f.sharedMaterial.GetFloat("_Wave") > 1.5f) { Destroy(f.sharedMaterial.GetTexture("_MainTex")); Destroy(f.sharedMaterial); Destroy(f.GetComponent<MeshFilter>().sharedMesh); } Destroy(_show.gameObject); } _show = null; _showName = v.Show; if (v.Show != null) _show = MakeShow(v.Show); }
-            _partyEnd = Mathf.Min(_partyEnd, _time - 99); _confettiObject.SetActive(false); Camel.Act(v.Mood); if (jump) { _focus = v.Focus; _size = v.Size; } _w = 0;
+            _partyEnd = Mathf.Min(_partyEnd, _time - 99); _confettiObject.SetActive(false); Camel.Act(v.Mood); if (jump) { _focus = v.Focus; _size = v.Size; } Ready();
         }
+        /// <summary>Sets the camera at once. The screens change after Update, so the first picture would still use the old one.</summary>
+        void Ready() { _w = 0; Frame(0); if (OnMap) TickMap(0); else TickStage(0); }
         /// <summary>Puts the subject in the free space of the screen: middle at `focus` of the height, filling `size` of it.</summary>
         public void Fit(float focus, float size, bool now = false) { _view.Focus = focus; _view.Size = size; if (now) { _focus = focus; _size = size; _w = 0; } }
         public void ScrollTo(int level) { _scroll = level * Gap + Home; _speed = 0; }
