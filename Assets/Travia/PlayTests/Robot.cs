@@ -16,7 +16,7 @@ namespace Travia.PlayTests
         protected App _app; protected RenderTexture _cam, _ui; protected string _save; protected int W = 780, H = 1688;
         [UnitySetUp] public IEnumerator Open()
         {
-            _save = Path.Combine(Application.temporaryCachePath, "tour.json"); foreach (var f in new[] { _save, _save + ".bak" }) File.Delete(f); App.SaveFile = _save; App.Clock = () => new DateTime(2026, 12, 23, 10, 0, 0); UnityEngine.Random.InitState(4); yield return StartApp();
+            _save = Path.Combine(Application.temporaryCachePath, "tour.json"); foreach (var f in new[] { _save, _save + ".new", _save + ".bak" }) File.Delete(f); App.SaveFile = _save; App.Clock = () => new DateTime(2026, 12, 23, 10, 0, 0); UnityEngine.Random.InitState(4); yield return StartApp();
         }
         protected IEnumerator StartApp()
         {

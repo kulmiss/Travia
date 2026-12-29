@@ -43,14 +43,15 @@ namespace Travia
 
         // ---------- saving ----------
         static string FilePath => SaveFile ?? Path.Combine(Application.persistentDataPath, "travia.json");
+        static bool _broken; // the save file could not be read, so it must not replace the good copy
         static PlayerData Load()
         {
-            foreach (var f in new[] { FilePath, FilePath + ".bak" }) try { if (File.Exists(f)) { var d = JsonUtility.FromJson<PlayerData>(File.ReadAllText(f)); if (d != null) return d; } } catch (Exception e) { Debug.LogWarning("Save file: " + e.Message); }
-            return new PlayerData();
+            foreach (var f in new[] { FilePath, FilePath + ".new", FilePath + ".bak" }) try { if (File.Exists(f)) { var d = JsonUtility.FromJson<PlayerData>(File.ReadAllText(f)); if (d != null) { _broken = f != FilePath && File.Exists(FilePath); return d; } } } catch (Exception e) { Debug.LogWarning("Save file: " + e.Message); }
+            _broken = false; return new PlayerData();
         }
         public void Save()
         {
-            try { string f = FilePath, tmp = f + ".new"; File.WriteAllText(tmp, JsonUtility.ToJson(P.D)); if (File.Exists(f)) { File.Copy(f, f + ".bak", true); File.Delete(f); } File.Move(tmp, f); } catch (Exception e) { Debug.LogWarning("Saving: " + e.Message); }
+            try { string f = FilePath, tmp = f + ".new"; using (var s = new FileStream(tmp, FileMode.Create)) { var b = System.Text.Encoding.UTF8.GetBytes(JsonUtility.ToJson(P.D)); s.Write(b, 0, b.Length); s.Flush(true); /* really on the disk, also when the battery dies now */ } if (File.Exists(f)) { if (!_broken) File.Copy(f, f + ".bak", true); File.Delete(f); } _broken = false; File.Move(tmp, f); } catch (Exception e) { Debug.LogWarning("Saving: " + e.Message); }
         }
     }
 }

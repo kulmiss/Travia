@@ -40,7 +40,7 @@ namespace Travia
             {
                 case Mood.Cheer: { float u = Mathf.Repeat(s, .62f) / .62f; if (s < 1.24f) { y = Mathf.Sin(u * Mathf.PI) * .5f; sq = 1 + Mathf.Sin(u * Mathf.PI * 2) * .07f; hx = -.14f; ry = s < .62f ? 0 : u * u * (3 - 2 * u) * Mathf.PI * 2; } else _mood = Mood.Idle; break; }
                 case Mood.Dance: y = Mathf.Abs(Mathf.Sin(t * 5)) * .2f; sq = 1 + Mathf.Sin(t * 10) * .03f; hz = Mathf.Sin(t * 5) * .15f; ry = Mathf.Sin(t * 2.5f) * .35f; step = .4f; break;
-                case Mood.Sad: hx = .22f * Mathf.Min(1, s * 4); hy = Mathf.Sin(s * 11) * .28f * Mathf.Max(0, 1 - s); if (s > 2.6f) _mood = Mood.Idle; break;
+                case Mood.Sad: hx = .22f * Mathf.Clamp01(Mathf.Min(s * 4, (2.6f - s) * 4)); hy = Mathf.Sin(s * 11) * .28f * Mathf.Max(0, 1 - s); if (s > 2.6f) _mood = Mood.Idle; break;
                 case Mood.Walk: step = .5f; y = Mathf.Abs(Mathf.Sin(t * 9)) * .06f; hx = Mathf.Sin(t * 9) * .05f; hy = 0; break;
                 case Mood.Wave: hz = Mathf.Sin(s * 5) * .12f; hx = -.05f; if (s > 2.5f) _mood = Mood.Idle; break;
             }

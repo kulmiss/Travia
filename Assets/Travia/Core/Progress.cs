@@ -35,7 +35,7 @@ namespace Travia.Core
         void Repair()
         {
             D.level = Math.Max(0, Math.Min(Journey.Levels, D.level)); D.coins = Math.Max(0, D.coins); D.xp = Math.Max(0, D.xp); D.stars ??= new List<int>(); D.days ??= new List<int>(); D.badges ??= new List<string>(); D.own ??= new List<string>(); D.name ??= ""; D.savers = Math.Max(0, Math.Min(MaxSavers, D.savers)); D.streak = Math.Max(0, D.streak); D.bestStreak = Math.Max(D.bestStreak, D.streak);
-            foreach (var id in new[] { "none", "koofi" }) if (!D.own.Contains(id)) D.own.Add(id); if (!D.own.Contains(D.outfit)) D.outfit = "none"; while (D.stars.Count < D.level) D.stars.Add(1); if (D.stars.Count > Journey.Levels) D.stars.RemoveRange(Journey.Levels, D.stars.Count - Journey.Levels); for (int i = 0; i < D.stars.Count; i++) D.stars[i] = Math.Max(0, Math.Min(3, D.stars[i]));
+            foreach (var id in new[] { "none", "koofi" }) if (!D.own.Contains(id)) D.own.Add(id); if (!D.own.Contains(D.outfit) || !Array.Exists(Outfits, o => o.Id == D.outfit)) D.outfit = "none"; while (D.stars.Count < D.level) D.stars.Add(1); if (D.stars.Count > Journey.Levels) D.stars.RemoveRange(Journey.Levels, D.stars.Count - Journey.Levels); for (int i = 0; i < D.stars.Count; i++) D.stars[i] = Math.Max(0, Math.Min(3, D.stars[i]));
         }
 
         // ---------- points and player level ----------
@@ -70,7 +70,7 @@ namespace Travia.Core
         /// <summary>Call when the game opens: missed days cost a streak saver each, or end the row. Returns how many savers were used.</summary>
         public int CheckStreak(int today)
         {
-            if (D.lastDay > today + 1) D.lastDay = today - 1; // the clock of the phone was wrong and is right again
+            // When the last day lies ahead, the clock of the phone is wrong now or was wrong then. Nobody can tell which, so nothing changes until the next daily quiz.
             if (D.streak == 0 || D.lastDay < 0) return 0; int missed = today - D.lastDay - 1; if (missed <= 0) return 0;
             if (missed <= D.savers) { D.savers -= missed; D.lastDay = today - 1; return missed; } D.streak = 0; return 0;
         }
@@ -86,6 +86,6 @@ namespace Travia.Core
 
         /// <summary>Badges that were reached since the last call.</summary>
         public List<Badge> NewBadges() { var l = new List<Badge>(); foreach (var b in Badges) if (!D.badges.Contains(b.Id) && b.Now(D) >= b.Goal) { D.badges.Add(b.Id); l.Add(b); } return l; }
-        public static string CleanName(string s) { s = (s ?? "").Trim(); var b = new System.Text.StringBuilder(); foreach (char c in s) if (!char.IsControl(c) && c != '<' && c != '>') b.Append(c); s = b.ToString(); if (s.Length > 14) s = s.Substring(0, char.IsHighSurrogate(s[13]) ? 13 : 14).Trim(); return s; }
+        public static string CleanName(string s) { s = (s ?? "").Trim(); var b = new System.Text.StringBuilder(); foreach (char c in s) if (!char.IsControl(c) && c != '<' && c != '>' && (c == '\u200D' || char.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.Format)) b.Append(c); s = b.ToString().Trim().Trim('\u200D'); if (s.Length > 14) s = s.Substring(0, char.IsHighSurrogate(s[13]) ? 13 : 14).Trim(); return s; }
     }
 }

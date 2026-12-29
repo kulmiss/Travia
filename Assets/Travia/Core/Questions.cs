@@ -32,7 +32,7 @@ namespace Travia.Core
             for (int i = 0; i <= lines.Length; i++)
             {
                 string l = i < lines.Length ? lines[i].Trim().Trim('\uFEFF') : "", v = l.Length > 1 ? l.Substring(1).Trim() : ""; if (l.StartsWith("//")) continue;
-                if (l.StartsWith("==")) { Close(); string n = l.Trim('=', ' '); if (Enum.TryParse<Subject>(n, true, out var s) && !char.IsDigit(n[0])) subject = s; else b.Problems.Add("Line " + (i + 1) + ": unknown subject '" + n + "'"); continue; }
+                if (l.StartsWith("==")) { Close(); string n = l.Trim('=', ' '); if (Enum.TryParse<Subject>(n, true, out var s) && char.IsLetter(n[0]) && Enum.IsDefined(typeof(Subject), s)) subject = s; else b.Problems.Add("Line " + (i + 1) + ": unknown subject '" + n + "'"); continue; }
                 if (l.Length == 0) { Close(); continue; }
                 if (l[0] == '*') { Close(); q = new Question { Text = v, Line = i + 1 }; continue; }
                 if (q == null) { b.Problems.Add("Line " + (i + 1) + ": this line belongs to no question"); continue; }

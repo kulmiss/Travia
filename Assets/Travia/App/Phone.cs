@@ -39,7 +39,7 @@ namespace Travia
         {
             if (Application.isEditor) return; try
             {
-                Ready(); NotificationCenter.CancelAllScheduledNotifications(); NotificationCenter.CancelAllDeliveredNotifications(); if (!d.bell || !d.started) return; var at = DateTime.Today.AddHours(Hour); if (at <= DateTime.Now || d.lastDay == today) at = at.AddDays(1);
+                Ready(); NotificationCenter.CancelAllScheduledNotifications(); NotificationCenter.CancelAllDeliveredNotifications(); if (!d.bell || !d.started) return; bool done = d.lastDay == today || d.lastDay == today + 1; /* the second one: flown west */ var at = DateTime.Today.AddDays(done ? d.lastDay + 1 - today : 0).AddHours(Hour); if (at <= DateTime.Now) at = at.AddDays(1);
                 // Android may bring a repeating reminder many hours late, but a single one within about an hour. So the next one is single, and the others follow if the game stays closed.
                 // NotificationDateTimeSchedule would forget the date of a repeating one and ring today, so this uses the Android part directly.
                 void Bell(int id, DateTime day, TimeSpan? again) => AndroidNotificationCenter.SendNotificationWithExplicitID(new AndroidNotification { Title = Words.T("bell.title"), Text = Words.T("bell.text"), SmallIcon = "travia_small", FireTime = day, RepeatInterval = again }, "maalinle", id);

@@ -8,7 +8,7 @@ namespace Travia
     public sealed class Sound : MonoBehaviour
     {
         AudioSource _fx, _bent, _music; readonly Dictionary<string, AudioClip> _clips = new Dictionary<string, AudioClip>(); PlayerData _d; float _level = .5f; string _tune;
-        void Awake() { gameObject.AddComponent<AudioListener>(); _fx = gameObject.AddComponent<AudioSource>(); _bent = gameObject.AddComponent<AudioSource>(); _bent.playOnAwake = false; _music = gameObject.AddComponent<AudioSource>(); _music.loop = true; _music.volume = 0; _fx.playOnAwake = _music.playOnAwake = false; }
+        void Awake() { gameObject.AddComponent<AudioListener>(); _fx = gameObject.AddComponent<AudioSource>(); _bent = gameObject.AddComponent<AudioSource>(); _bent.playOnAwake = false; _music = gameObject.AddComponent<AudioSource>(); _music.loop = true; _music.volume = 0; _fx.playOnAwake = _music.playOnAwake = false; foreach (var n in new[] { "tap", "correct", "wrong", "win", "buy" }) { var c = Clip(n); if (c != null) c.LoadAudioData(); /* so that the first one is not late */ } }
         public void Set(PlayerData d) { _d = d; if (!d.music) _music.Pause(); else if (_tune != null && !_music.isPlaying) _music.Play(); }
         AudioClip Clip(string n) { if (!_clips.TryGetValue(n, out var c)) _clips[n] = c = Resources.Load<AudioClip>("Audio/" + n); return c; }
         public void Play(string n, float volume = .7f, float pitch = 1) { if (_d == null || !_d.sound) return; var c = Clip(n); if (c == null) return; var s = pitch == 1 ? _fx : _bent; if (s == _bent) s.pitch = pitch; s.PlayOneShot(c, volume); /* its own source, so that other sounds are not bent */ }

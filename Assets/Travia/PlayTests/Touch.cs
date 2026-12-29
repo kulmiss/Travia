@@ -29,6 +29,12 @@ namespace Travia.PlayTests
             yield return Wait(.8f); yield return Tap(Root.Query<Button>(null, "ans").ToList()[s.RightIndex].worldBound.center); Assert.IsTrue(s.Locked, "A normal tap must work"); Assert.AreEqual(1, s.Score);
         }
 
+        [UnityTest] public IEnumerator AFastDoubleTapDoesNotGoThroughACard()
+        {
+            Begin(); yield return Wait(.5f); yield return Tap(Middle(Words.T("common.level", 1))); Assert.IsTrue(_app.Screens.HasSheet); yield return Tap(Middle(Words.T("common.play"))); Assert.AreEqual("map", Now, "The second tap started the level"); Assert.IsTrue(_app.Screens.HasSheet);
+            _app.Screens.Play(Mode.Daily); yield return Wait(.5f); var s = _app.Screens.S; yield return Tap(Root.Query<Button>(null, "ans").ToList()[s.RightIndex].worldBound.center); Assert.IsTrue(s.Locked); yield return Tap(Middle(Words.T("common.continue"))); Assert.AreEqual(0, s.Index, "The second tap skipped the result"); yield return Wait(.5f); yield return Tap(Middle(Words.T("common.continue"))); Assert.AreEqual(1, s.Index);
+        }
+
         [UnityTest] public IEnumerator TheMapFollowsTheFinger()
         {
             Begin(); yield return Wait(.6f); var w = _app.World; int from = w.At; var p = Root.worldBound.center; Down(p); for (int i = 0; i < 12; i++) { p.y += 25; Move(p, new Vector2(0, 25)); yield return null; } Up(p); yield return null; Assert.Greater(w.At, from, "Dragging down shows later levels"); Assert.AreEqual("map", Now); Assert.IsFalse(_app.Screens.HasSheet, "Dragging must not open a level");
