@@ -25,10 +25,16 @@ namespace Travia.Core
             return list;
         }
 
-        /// <summary>The same five questions for everybody on one day. At least one from each subject.</summary>
+        /// <summary>
+        /// The same five questions for everybody on one day: one from each subject, and a second one from a subject that changes every day.
+        /// Each subject is walked through in a mixed order, so a question comes back only after all others of its subject.
+        /// </summary>
         public static List<Question> ForDay(QuestionBank b, int day)
         {
-            var rng = new Rng(day); var list = new List<Question>(); foreach (Subject s in Enum.GetValues(typeof(Subject))) { var of = b.Of(s); if (of.Count > 0) list.Add(of[rng.Below(of.Count)]); }
+            var rng = new Rng(day); var list = new List<Question>(); int d = Math.Abs(day); foreach (Subject s in Enum.GetValues(typeof(Subject)))
+            {
+                var of = new Rng(7919 + (int)s).Mix(b.Of(s)); if (of.Count == 0) continue; int used = d + (d + 3 - (int)s) / 4; list.Add(of[used % of.Count]); if (d % 4 == (int)s && of.Count > 1) list.Add(of[(used + 1) % of.Count]);
+            }
             for (int i = 0; i < 200 && list.Count < PerDay && b.All.Count > 0; i++) { var q = b.All[rng.Below(b.All.Count)]; if (!list.Contains(q)) list.Add(q); }
             return rng.Mix(list);
         }

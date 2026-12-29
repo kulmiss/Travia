@@ -60,7 +60,8 @@ namespace Travia
             const int W = 384, H = 256; var px = new Color32[W * H]; foreach (var part in spec.Split('|'))
             {
                 var a = part.Split(' '); var f = new float[a.Length]; for (int i = 1; i < a.Length - 1; i++) f[i] = float.Parse(a[i], System.Globalization.CultureInfo.InvariantCulture); ColorUtility.TryParseHtmlString("#" + a[a.Length - 1], out var col); Color32 c = col;
-                for (int y = 0; y < H; y++) for (int x = 0; x < W; x++)
+                int x0 = 0, x1 = W, y0 = 0, y1 = H; if (a[0] == "s" || a[0] == "c") { x0 = Mathf.Max(0, (int)((f[1] - f[3]) * W / 30) - 1); x1 = Mathf.Min(W, (int)((f[1] + f[3]) * W / 30) + 2); y0 = Mathf.Max(0, (int)((f[2] - f[3]) * H / 20) - 1); y1 = Mathf.Min(H, (int)((f[2] + f[3]) * H / 20) + 2); } // looking only where the shape is saves a short freeze on slow phones
+                for (int y = y0; y < y1; y++) for (int x = x0; x < x1; x++)
                 {
                     int hit = 0; for (int s = 0; s < 4; s++)
                     {

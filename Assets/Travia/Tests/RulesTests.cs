@@ -38,6 +38,11 @@ namespace Travia.Tests
             var b = Bank(); var a = Journey.ForDay(b, 2500); CollectionAssert.AreEqual(a, Journey.ForDay(b, 2500)); Assert.AreEqual(5, a.Distinct().Count()); Assert.AreEqual(4, a.Select(q => q.Subject).Distinct().Count());
             int same = 0; for (int d = 0; d < 50; d++) if (Journey.ForDay(b, d).SequenceEqual(Journey.ForDay(b, d + 1))) same++; Assert.AreEqual(0, same);
         }
+        [Test] public void DailyQuestionsAreNewForManyDays()
+        {
+            var b = Bank(70); var last = new Dictionary<Question, int>(); for (int d = 2550; d < 3300; d++) { var a = Journey.ForDay(b, d); Assert.AreEqual(5, a.Distinct().Count()); foreach (var q in a) { if (last.TryGetValue(q, out int was)) Assert.Greater(d - was, 50); last[q] = d; } } Assert.AreEqual(280, last.Count);
+            foreach (int n in new[] { 2, 3, 5 }) for (int d = -30; d < 60; d++) Assert.AreEqual(5, Journey.ForDay(Bank(n), d).Distinct().Count());
+        }
         [Test] public void GuideHasThreeQuestions() { var s = new Session(Mode.Guide, Bank(), 1); Assert.AreEqual(3, s.Total); Assert.IsFalse(s.Tick(999)); for (int i = 0; i < 3; i++) Right(s); Assert.IsTrue(s.Finished); }
 
         // ---------- a round ----------
@@ -81,7 +86,7 @@ namespace Travia.Tests
         [Test] public void StoppingEndlessKeepsTheRecord() { var s = new Session(Mode.Endless, Bank(), 5); for (int i = 0; i < 4; i++) Right(s); s.Stop(); Assert.IsTrue(s.Finished); var p = new Progress(new PlayerData()); Assert.IsTrue(p.Finish(s, 1).Record); Assert.AreEqual(4, p.D.bestEndless); var l = new Session(Mode.Level, Bank(), 5); l.Stop(); Assert.IsFalse(l.Finished); }
         [Test] public void SmallLettersInTrueOrFalseAreFine() { var b = QuestionBank.Read("== Islaam ==\n* A\n+ been\n- RUN"); Assert.IsEmpty(b.Problems); Assert.IsTrue(b.All[0].TrueFalse); Assert.AreEqual("Been", b.All[0].Right); }
         [Test] public void OddNumbersInASaveAreRepaired() { var p = new Progress(new PlayerData { level = 2, savers = 99, streak = -4, stars = new List<int> { 9, -3 } }); Assert.AreEqual(Progress.MaxSavers, p.D.savers); Assert.AreEqual(0, p.D.streak); CollectionAssert.AreEqual(new[] { 3, 0 }, p.D.stars); }
-        [Test] public void ALongNameWithAnEmojiIsNotCutInHalf() { string n = Progress.CleanName("abcdefghijklm\U0001F42A"); Assert.AreEqual("abcdefghijklm", n); }
+        [Test] public void ALongNameWithAnEmojiIsNotCutInHalf() { string n = Progress.CleanName("abcdefghijklm\U0001F42A"); Assert.AreEqual("abcdefghijklm", n); Assert.AreEqual("abcdefghijklm", Progress.CleanName("abcdefghijklm\uD83D"), "The text field may already have cut it"); Assert.AreEqual("Ali\U0001F42A", Progress.CleanName(" Ali\U0001F42A")); }
         /// <summary>Thousands of random moves in all modes: the numbers must always make sense.</summary>
         [Test] public void RandomPlayNeverBreaksTheRules()
         {

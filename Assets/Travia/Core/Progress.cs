@@ -86,6 +86,6 @@ namespace Travia.Core
 
         /// <summary>Badges that were reached since the last call.</summary>
         public List<Badge> NewBadges() { var l = new List<Badge>(); foreach (var b in Badges) if (!D.badges.Contains(b.Id) && b.Now(D) >= b.Goal) { D.badges.Add(b.Id); l.Add(b); } return l; }
-        public static string CleanName(string s) { s = (s ?? "").Trim(); var b = new System.Text.StringBuilder(); foreach (char c in s) if (!char.IsControl(c) && c != '<' && c != '>' && (c == '\u200D' || char.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.Format)) b.Append(c); s = b.ToString().Trim().Trim('\u200D'); if (s.Length > 14) s = s.Substring(0, char.IsHighSurrogate(s[13]) ? 13 : 14).Trim(); return s; }
+        public static string CleanName(string s) { s = (s ?? "").Trim(); var b = new System.Text.StringBuilder(); for (int i = 0; i < s.Length; i++) { char c = s[i]; if (char.IsHighSurrogate(c) && i + 1 < s.Length && char.IsLowSurrogate(s[i + 1])) { b.Append(c).Append(s[++i]); continue; } if (!char.IsSurrogate(c) && !char.IsControl(c) && c != '<' && c != '>' && (c == '\u200D' || char.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.Format)) b.Append(c); } s = b.ToString().Trim().Trim('\u200D'); if (s.Length > 14) s = s.Substring(0, char.IsHighSurrogate(s[13]) ? 13 : 14).Trim(); return s; }
     }
 }
