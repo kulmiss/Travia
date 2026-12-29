@@ -70,7 +70,9 @@ namespace Travia.Core
         /// <summary>Call when the game opens: missed days cost a streak saver each, or end the row. Returns how many savers were used.</summary>
         public int CheckStreak(int today)
         {
-            // When the last day lies ahead, the clock of the phone is wrong now or was wrong then. Nobody can tell which, so nothing changes until the next daily quiz.
+            // The last day lies ahead. By a few days: the clock was fast when the quiz was played, and is right again. By months or years: perhaps the clock is wrong only now,
+            // as after an empty battery, so nothing changes until the next daily quiz.
+            if (D.lastDay > today + 1 && D.lastDay <= today + 60) D.lastDay = today - 1;
             if (D.streak == 0 || D.lastDay < 0) return 0; int missed = today - D.lastDay - 1; if (missed <= 0) return 0;
             if (missed <= D.savers) { D.savers -= missed; D.lastDay = today - 1; return missed; } D.streak = 0; return 0;
         }
