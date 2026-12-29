@@ -8,7 +8,7 @@ namespace Travia.Core
     public sealed class PlayerData
     {
         public int version = 1; public string name = ""; public bool started; public int level; public List<int> stars = new List<int>(); public int coins = 100, xp;
-        public int streak, bestStreak, savers, lastDay = -1; public List<int> days = new List<int>(); public List<string> own = new List<string> { "none", "koofi" }; public string outfit = "none";
+        public int streak, bestStreak, savers, lastDay = -1, behind = -1; public List<int> days = new List<int>(); public List<string> own = new List<string> { "none", "koofi" }; public string outfit = "none";
         public int bestRush, bestEndless, right, played, perfect; public List<string> badges = new List<string>(); public bool sound = true, music = true, buzz = true, bell = true, bellAsked;
     }
 
@@ -70,13 +70,14 @@ namespace Travia.Core
         /// <summary>Call when the game opens: missed days cost a streak saver each, or end the row. Returns how many savers were used.</summary>
         public int CheckStreak(int today)
         {
-            // The last day lies ahead. By a few days: the clock was fast when the quiz was played, and is right again. By months or years: perhaps the clock is wrong only now,
-            // as after an empty battery, so nothing changes until the next daily quiz.
-            if (D.lastDay > today + 1 && D.lastDay <= today + 60) D.lastDay = today - 1;
+            // The last day lies ahead: the clock was fast when the quiz was played, or it is slow just now. Nothing is lost yet, only the day is noted.
+            if (D.lastDay > today + 1) { D.behind = today; return 0; }
+            // Then the days came one by one up to the last day: the clock was fast, so this day was not played yet.
+            if (D.behind >= 0 && today == D.behind + 1 && D.lastDay >= today) D.lastDay = today - 1; D.behind = -1;
             if (D.streak == 0 || D.lastDay < 0) return 0; int missed = today - D.lastDay - 1; if (missed <= 0) return 0;
             if (missed <= D.savers) { D.savers -= missed; D.lastDay = today - 1; return missed; } D.streak = 0; return 0;
         }
-        void CountDay(int today) { CheckStreak(today); D.streak++; D.bestStreak = Math.Max(D.bestStreak, D.streak); D.lastDay = today; D.days.Add(today); if (D.days.Count > 60) D.days.RemoveAt(0); }
+        void CountDay(int today) { CheckStreak(today); D.streak++; D.bestStreak = Math.Max(D.bestStreak, D.streak); D.lastDay = today; D.behind = -1; D.days.Add(today); if (D.days.Count > 60) D.days.RemoveAt(0); }
 
         // ---------- shop ----------
         public bool Owns(string id) => D.own.Contains(id);
