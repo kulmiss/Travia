@@ -24,9 +24,9 @@ namespace Travia
             touch.RegisterCallback<PointerMoveEvent>(e => { if (e.pointerId != _fingerId) return; var d = (Vector2)e.position - _finger; _finger = e.position; _moved += d.magnitude; float h = _root.layout.height, t = Time.unscaledTime; W.Pull(d.x / h, d.y / h, t - _fingerTime); _fingerTime = t; });
             touch.RegisterCallback<PointerUpEvent>(e => { if (e.pointerId != _fingerId) return; Let(touch); if (_moved < 12) Touched(e.position); }); touch.RegisterCallback<PointerCancelEvent>(e => Let(touch)); touch.RegisterCallback<PointerCaptureOutEvent>(e => Let(touch));
             // A quick double tap must not press a button of the next screen.
-            root.RegisterCallback<PointerDownEvent>(e => { if (Time.unscaledTime - _shownAt < .25f) e.StopImmediatePropagation(); }, TrickleDown.TrickleDown); touch.RegisterCallback<WheelEvent>(e => W.Pull(0, -e.delta.y * .02f, 0)); root.RegisterCallback<GeometryChangedEvent>(e => { Margins(); Settle(true); });
+            root.RegisterCallback<PointerDownEvent>(e => { if (Time.unscaledTime - _shownAt < .25f || Time.frameCount - _shownFrame < 3) e.StopImmediatePropagation(); }, TrickleDown.TrickleDown); touch.RegisterCallback<WheelEvent>(e => W.Pull(0, -e.delta.y * .02f, 0)); root.RegisterCallback<GeometryChangedEvent>(e => { Margins(); Settle(true); });
         }
-        void Let(VisualElement touch) { if (_fingerId < 0) return; int id = _fingerId; _fingerId = -1; if (touch.HasPointerCapture(id)) touch.ReleasePointer(id); W.Drag(false, Time.unscaledTime - _fingerTime > .08f); } float _shownAt = -9; Rect _safeArea;
+        void Let(VisualElement touch) { if (_fingerId < 0) return; int id = _fingerId; _fingerId = -1; if (touch.HasPointerCapture(id)) touch.ReleasePointer(id); W.Drag(false, Time.unscaledTime - _fingerTime > .08f); } float _shownAt = -9; int _shownFrame = -9; /* on a slow phone one picture can take longer than the double tap */ void Changed() { _shownAt = Time.unscaledTime; _shownFrame = Time.frameCount; } Rect _safeArea;
         void Touched(Vector2 at) { if (W.OnMap) { int i = W.Pick(new Vector2(at.x / _root.layout.width, 1 - at.y / _root.layout.height)); if (i >= 0) OpenLevel(i); } else if (Now != "quiz" && W.Camel.Root.gameObject.activeSelf) W.Camel.Act(Mood.Cheer); }
         /// <summary>Keeps everything clear of the camera hole and the edges of the phone, and not too wide on tablets.</summary>
         void Margins()
@@ -38,7 +38,7 @@ namespace Travia
         public void Start() { if (D.started) Map(); else Splash(); }
         void Show(string name, bool music = true)
         {
-            Now = name; _dayShown = App.Today; _shownAt = Time.unscaledTime; _toast.EnableInClassList("side", name == "quiz"); _toast.RemoveFromClassList("on"); _nextIn = -1; _ui.Clear(); _panel = null; _head = null; _clock = null; _regionTag = null; _back = null; Close(); if (name != "shop" && _trying != null) { _trying = null; W.Camel.Dress(D.outfit); } bool calm = name == "quiz"; _app.Sound.Music("music", calm ? .16f : .32f);
+            Now = name; _dayShown = App.Today; Changed(); _toast.EnableInClassList("side", name == "quiz"); _toast.RemoveFromClassList("on"); _nextIn = -1; _ui.Clear(); _panel = null; _head = null; _clock = null; _regionTag = null; _back = null; Close(); if (name != "shop" && _trying != null) { _trying = null; W.Camel.Dress(D.outfit); } bool calm = name == "quiz"; _app.Sound.Music("music", calm ? .16f : .32f);
         }
         VisualElement Panel(params VisualElement[] kids) { var p = Box("panel", kids); p.style.paddingBottom = 20; if (_panel == null) { _panel = p; p.RegisterCallback<GeometryChangedEvent>(e => Settle(Now != "quiz")); } _safe.style.height = _bottom + 1; return p; }
         void Rise(VisualElement e) { e.AddToClassList("rise"); e.schedule.Execute(() => e.RemoveFromClassList("rise")).StartingIn(16); }
@@ -60,9 +60,9 @@ namespace Travia
         public void Toast(string s) { _toast.text = s; _toast.AddToClassList("on"); int run = ++_toastRun; _toast.schedule.Execute(() => { if (run == _toastRun) _toast.RemoveFromClassList("on"); }).StartingIn(2400); } int _toastRun;
         void Sheet(params VisualElement[] kids)
         {
-            _shownAt = Time.unscaledTime; _over.Clear(); var card = Box("card", kids); card.pickingMode = PickingMode.Position; card.style.paddingBottom = 24 + _bottom; float side = Mathf.Max(0, (_root.layout.width - 520) / 2); card.style.marginLeft = card.style.marginRight = side; var veil = Box("veil fill hide", card); veil.pickingMode = PickingMode.Position; veil.RegisterCallback<ClickEvent>(e => { if (e.target == veil) Close(); }); _over.Add(veil); veil.schedule.Execute(() => veil.RemoveFromClassList("hide")).StartingIn(16);
+            Changed(); _over.Clear(); var card = Box("card", kids); card.pickingMode = PickingMode.Position; card.style.paddingBottom = 24 + _bottom; float side = Mathf.Max(0, (_root.layout.width - 520) / 2); card.style.marginLeft = card.style.marginRight = side; var veil = Box("veil fill hide", card); veil.pickingMode = PickingMode.Position; veil.RegisterCallback<ClickEvent>(e => { if (e.target == veil) Close(); }); _over.Add(veil); veil.schedule.Execute(() => veil.RemoveFromClassList("hide")).StartingIn(16);
         }
-        public bool HasSheet => _over.childCount > 0; public void Close() { if (HasSheet) _shownAt = Time.unscaledTime; _over.Clear(); }
+        public bool HasSheet => _over.childCount > 0; public void Close() { if (HasSheet) Changed(); _over.Clear(); }
         /// <summary>The back button of the phone.</summary>
         public void Back() { if (HasSheet) { Close(); return; } if (_back != null) { _back(); return; } if (Now == "map" || Now == "splash") { _app.Save(); Application.Quit(); } }
 
@@ -124,7 +124,7 @@ namespace Travia
         void Pick(int i) { if (S == null || S.Locked || S.Finished || HasSheet) return; Answered(S.Answer(i)); }
         void Answered(bool ok)
         {
-            _shownAt = Time.unscaledTime; // the button to go on appears where an answer was
+            Changed(); // the button to go on appears where an answer was
             for (int i = 0; i < _answers.childCount; i++) { var b = _answers[i]; b.pickingMode = PickingMode.Ignore; if (i == S.RightIndex) { b.AddToClassList("ok"); Mark(b, "ok"); } else if (i == S.Picked) { b.AddToClassList("no"); Mark(b, "x"); Shake(b); } else if (!S.Gone.Contains(i)) b.AddToClassList("dim"); }
             if (_pips != null) { var p = _pips[S.Index]; p.RemoveFromClassList("c"); p.AddToClassList(ok ? "y" : "n"); } if (_score != null) _score.text = S.Score.ToString();
             if (ok) { W.Camel.Act(Mood.Cheer); W.Sparkle(); _app.Sound.Play("correct"); Phone.Buzz(D, false); if (S.Mode != Mode.Daily || !P.DoneToday(S.Day)) Fly("+" + Progress.XpRight + " XP"); } else { W.Camel.Act(Mood.Sad); _app.Sound.Play("wrong"); Phone.Buzz(D, true); if (_hearts != null && S.Hearts < _hearts.childCount) _hearts[S.Hearts].AddToClassList("off"); }
@@ -178,9 +178,10 @@ namespace Travia
         bool _sending;
         IEnumerator Send(VisualElement shot)
         {
-            _sending = true; _toast.style.display = DisplayStyle.None; /* no message on the picture */ yield return new WaitForSecondsRealtime(.12f); yield return new WaitForEndOfFrame(); if (shot.panel == null) { Sent(); yield break; } var full = ScreenCapture.CaptureScreenshotAsTexture(); _toast.style.display = DisplayStyle.Flex; var r = shot.worldBound; float kx = full.width / _root.layout.width, ky = full.height / _root.layout.height; int x = Mathf.RoundToInt((r.x + 5) * kx), w = Mathf.RoundToInt((r.width - 10) * kx), h = Mathf.RoundToInt((r.height - 10) * ky), y = full.height - Mathf.RoundToInt((r.y + 5) * ky) - h; x = Mathf.Clamp(x, 0, full.width - 1); y = Mathf.Clamp(y, 0, full.height - 1); w = Mathf.Min(w, full.width - x); h = Mathf.Min(h, full.height - y);
-            var cut = new Texture2D(w, h, TextureFormat.RGB24, false); cut.SetPixels(full.GetPixels(x, y, w, h)); cut.Apply(); byte[] png = cut.EncodeToPNG(); UnityEngine.Object.Destroy(full); UnityEngine.Object.Destroy(cut); Phone.Share(png, T("share.text")); yield return new WaitForSecondsRealtime(.6f); /* a second tap must not open the list of apps twice */ Sent();
-            void Sent() { _sending = false; _toast.style.display = DisplayStyle.Flex; }
+            _sending = true; _toast.style.display = DisplayStyle.None; /* no message on the picture */ try {
+            yield return new WaitForSecondsRealtime(.12f); yield return new WaitForEndOfFrame(); if (shot.panel == null) yield break; var full = ScreenCapture.CaptureScreenshotAsTexture(); _toast.style.display = DisplayStyle.Flex; var r = shot.worldBound; float kx = full.width / _root.layout.width, ky = full.height / _root.layout.height; int x = Mathf.RoundToInt((r.x + 5) * kx), w = Mathf.RoundToInt((r.width - 10) * kx), h = Mathf.RoundToInt((r.height - 10) * ky), y = full.height - Mathf.RoundToInt((r.y + 5) * ky) - h; x = Mathf.Clamp(x, 0, full.width - 1); y = Mathf.Clamp(y, 0, full.height - 1); w = Mathf.Min(w, full.width - x); h = Mathf.Min(h, full.height - y);
+            var cut = new Texture2D(w, h, TextureFormat.RGB24, false); cut.SetPixels(full.GetPixels(x, y, w, h)); cut.Apply(); byte[] png = cut.EncodeToPNG(); UnityEngine.Object.Destroy(full); UnityEngine.Object.Destroy(cut); Phone.Share(png, T("share.text")); yield return new WaitForSecondsRealtime(.6f); /* a second tap must not open the list of apps twice */
+            } finally { _sending = false; _toast.style.display = DisplayStyle.Flex; }
         }
 
         // ---------- shop, badges, profile, options ----------
