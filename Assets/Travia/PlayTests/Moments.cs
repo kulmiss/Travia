@@ -28,6 +28,8 @@ namespace Travia.PlayTests
         {
             Begin(); yield return PlayAll(Mode.Daily, 0, true); _app.Screens.Map(); while (Now == "badge") _app.Screens.Map(); yield return null; Assert.IsNull(Root.Q(null, "dot")); _day = _day.AddHours(2); yield return null; yield return null; Assert.IsNotNull(Root.Q(null, "dot"), "The map still shows yesterday");
             yield return PlayAll(Mode.Daily, 0, true); _app.Screens.Daily(); yield return null; Assert.IsTrue(Has(Words.T("daily.done"))); _day = _day.AddDays(1); yield return null; yield return null; Assert.AreEqual("daily", Now); Assert.IsFalse(Has(Words.T("daily.done")), "The daily screen still shows yesterday");
+            // The same with the shop open: a day was missed, so one streak saver is used, and the shop shows it.
+            var d = _app.P.D; d.savers = 2; d.streak = 3; d.lastDay = App.Today - 1; _app.Screens.Shop(); yield return null; Assert.IsTrue(Has(Words.T("shop.saver.have", 2))); _day = _day.AddDays(1); yield return null; yield return null; Assert.AreEqual("shop", Now); Assert.AreEqual(1, d.savers); Assert.AreEqual(3, d.streak); Assert.IsTrue(Has(Words.T("shop.saver.have", 1)), "The shop still shows yesterday");
         }
 
         [UnityTest] public IEnumerator ADailyQuizGivenUpOnAnotherDayEndsTheRow()

@@ -158,7 +158,7 @@ namespace Travia
         /// <summary>Puts the subject in the free space of the screen: middle at `focus` of the height, filling `size` of it.</summary>
         public void Fit(float focus, float size, bool now = false) { _view.Focus = focus; _view.Size = size; if (now) { _focus = focus; _size = size; _w = 0; } }
         public void ScrollTo(int level) { _scroll = level * Gap + Home; _speed = 0; }
-        public int At => Mathf.Clamp(Mathf.RoundToInt((_scroll - Home) / Gap), 0, N - 1); public bool Walking => _walk != null;
+        public int At => Mathf.Clamp(Mathf.RoundToInt((_scroll - Home) / Gap), 0, N - 1); public bool Walking => OnMap && _walk != null;
         public void Party() { _confettiObject.SetActive(true); _partyEnd = _time + 3; for (int i = 0; i < Bits; i++) _bits[i] = new Bit { P = new Vector3((UnityEngine.Random.value - .5f) * 1.5f, 1.6f, .4f - UnityEngine.Random.value * 2), V = new Vector3((UnityEngine.Random.value - .5f) * 5, 3 + UnityEngine.Random.value * 5, UnityEngine.Random.value - .5f), R = 2 + UnityEngine.Random.value * 5 }; }
         /// <summary>A small burst for a right answer.</summary>
         public void Sparkle() { if (OnMap) return; Party(); _partyEnd = _time - 4.4f; for (int i = 0; i < Bits; i++) if (i % 3 != 0) _bits[i].P.y = -50; else _bits[i].V *= .7f; }

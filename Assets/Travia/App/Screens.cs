@@ -35,10 +35,10 @@ namespace Travia
         }
 
         // ---------- moving between screens ----------
-        public void Start() { if (D.started) Map(); else Splash(); }
+        public void Start() { _dayShown = App.Today; if (D.started) Map(); else Splash(); }
         void Show(string name, bool music = true)
         {
-            Now = name; _dayShown = App.Today; Changed(); _toast.EnableInClassList("side", name == "quiz"); _toast.RemoveFromClassList("on"); _nextIn = -1; _ui.Clear(); _panel = null; _head = null; _clock = null; _regionTag = null; _back = null; Close(); if (name != "shop" && _trying != null) { _trying = null; W.Camel.Dress(D.outfit); } bool calm = name == "quiz"; _app.Sound.Music("music", calm ? .16f : .32f);
+            Now = name; Changed(); _toast.EnableInClassList("side", name == "quiz"); _toast.RemoveFromClassList("on"); _nextIn = -1; _ui.Clear(); _panel = null; _head = null; _clock = null; _regionTag = null; _back = null; Close(); if (name != "shop" && _trying != null) { _trying = null; W.Camel.Dress(D.outfit); } bool calm = name == "quiz"; _app.Sound.Music("music", calm ? .16f : .32f);
         }
         VisualElement Panel(params VisualElement[] kids) { var p = Box("panel", kids); p.style.paddingBottom = 20; if (_panel == null) { _panel = p; p.RegisterCallback<GeometryChangedEvent>(e => Settle(Now != "quiz")); } _safe.style.height = _bottom + 1; return p; }
         void Rise(VisualElement e) { e.AddToClassList("rise"); e.schedule.Execute(() => e.RemoveFromClassList("rise")).StartingIn(16); }
@@ -144,12 +144,12 @@ namespace Travia
         /// <summary>The player comes back to the app, perhaps on another day.</summary>
         public void Returned()
         {
-            if (Now == "quiz" && S != null && !S.Finished && S.Mode == Mode.Daily) return; int today = App.Today, saved = P.CheckStreak(today); _app.Save(); Phone.Remind(D, today); if ((Now == "map" || Now == "daily" || Now == "profile") && !HasSheet && _dayShown != today) { if (Now == "map") Map(); else if (Now == "daily") Daily(); else Profile(); } if (saved > 0) Toast(T("streak.saved"));
+            if (Now == "quiz" && S != null && !S.Finished && S.Mode == Mode.Daily) return; int today = App.Today, saved = P.CheckStreak(today); _app.Save(); Phone.Remind(D, today); if (_dayShown != today && !HasSheet) { _dayShown = today; if (Now == "map") Map(); else if (Now == "daily") Daily(); else if (Now == "profile") Profile(); else if (Now == "shop") Shop(); } if (saved > 0) Toast(T("streak.saved"));
         }
         public void Tick(float dt)
         {
             if (Screen.safeArea != _safeArea) { Margins(); Settle(true); }
-            if ((Now == "map" || Now == "daily" || Now == "profile") && !HasSheet && _dayShown != App.Today && !W.Walking) Returned(); // midnight, while the app stays open
+            if (Now != "quiz" && !HasSheet && _dayShown != App.Today && !W.Walking) Returned(); // midnight, while the app stays open, on any screen
             if (Now == "map" && _regionTag != null) NameRegion();
             if (Now != "quiz" || S == null || S.Finished || HasSheet) return; bool ended = S.Tick(dt); if (_clock != null && _clock.Show(S.Left, S.Max) && !S.Locked) _app.Sound.Play("tap", .35f, 1.5f); if (ended) { if (S.Finished) Finish(); else Answered(false); return; } if (_nextIn > 0 && (_nextIn -= dt) <= 0) Next();
         }
