@@ -17,7 +17,7 @@ A free quiz game in Somali for Android. It works fully offline: no account, no a
 | Test the rules and the questions | `dotnet test tools/tests` (no Unity needed), also done by GitHub after every push |
 | Play the whole app automatically | `tools/unity.sh play -runTests -testPlatform PlayMode`. Pictures land in `Builds/Shots` |
 
-GitHub can also build the app (Actions > Build app > Run workflow) once the owner has added the secrets `UNITY_LICENSE`, `UNITY_EMAIL` and `UNITY_PASSWORD` under Settings > Secrets and variables > Actions. Signing keys never belong in this repository.
+GitHub can also build the app and play it through in the real Unity (Actions > Build app > Run workflow) once the owner has added the secrets `UNITY_LICENSE`, `UNITY_EMAIL` and `UNITY_PASSWORD` under Settings > Secrets and variables > Actions. Signing keys never belong in this repository.
 
 ## Rights
 

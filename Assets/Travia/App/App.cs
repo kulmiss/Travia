@@ -38,7 +38,7 @@ namespace Travia
             if (Application.isEditor || _step == 3 || Time.realtimeSinceStartup < 4 || dt > .2f) return; _slow += dt; if (++_frames < 120) return; float each = _slow / _frames; _slow = 0; _frames = 0; if (each < 1 / 40f) return;
             var u = (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset)UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline; _step++; u.msaaSampleCount = _step < 3 ? 2 : 1; u.renderScale = 1 - _step * .13f;
         }
-        void OnApplicationPause(bool away) { if (Screens == null) return; if (away) Save(); else Screens.Returned(); }
+        void OnApplicationPause(bool away) { if (Screens == null) return; if (away) Save(); else { TimeZoneInfo.ClearCachedData(); /* the player may have flown to another time zone */ Screens.Returned(); } }
         void OnApplicationQuit() { if (P != null) Save(); }
 
         // ---------- saving ----------

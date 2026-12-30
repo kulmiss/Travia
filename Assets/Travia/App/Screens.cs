@@ -213,7 +213,7 @@ namespace Travia
         void Rename() { Click(); var f = Field(); Sheet(Text(T("name.edit"), "h1"), f, Main(T("common.save"), () => { D.name = Named(f); _app.Save(); Profile(); })); }
         public void Options(Action back)
         {
-            Show("options"); W.ShowStage(new StageView { Focus = .3f, Size = .32f, Region = 1, Turn = .35f }); _ui.Add(Head(T("options.title"), back)); _ui.Add(Gap()); _ui.Add(Panel(Switch("sound", T("options.sound"), () => D.sound, v => D.sound = v), Switch("note", T("options.music"), () => D.music, v => D.music = v), Switch("buzz", T("options.buzz"), () => D.buzz, v => { D.buzz = v; Phone.Buzz(D, false); }), Switch("bell", T("options.bell"), () => D.bell, v => { D.bell = v; if (v) { D.bellAsked = false; Phone.AskForReminders(D); } Phone.Remind(D, App.Today); }))); Rise(_panel);
+            Show("options"); W.ShowStage(new StageView { Focus = .3f, Size = .32f, Region = 1, Turn = .35f }); _ui.Add(Head(T("options.title"), back)); _ui.Add(Gap()); _ui.Add(Panel(Switch("sound", T("options.sound"), () => D.sound, v => D.sound = v), Switch("note", T("options.music"), () => D.music, v => D.music = v), Switch("buzz", T("options.buzz"), () => D.buzz, v => { D.buzz = v; Phone.Buzz(D, false); }), Switch("bell", T("options.bell"), () => D.bell, v => { D.bell = v; if (v) { D.bellAsked = false; Phone.AskForReminders(D, true); } Phone.Remind(D, App.Today); }))); Rise(_panel);
         }
         Button Switch(string icon, string text, Func<bool> get, Action<bool> set) { Button b = null; b = Tap("sw" + (get() ? " on" : ""), () => { set(!get()); b.EnableInClassList("on", get()); _app.Sound.Set(D); Click(); _app.Save(); }, new Icon(icon, 28), Text(text, "grow"), Box("knob", Box("in"))); return b; }
     }

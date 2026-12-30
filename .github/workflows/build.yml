@@ -1,7 +1,7 @@
 name: Build app
 # Started by hand. Needs the owner's Unity license as secrets, see README.
 on: { workflow_dispatch: {} }
-permissions: { contents: read }
+permissions: { contents: read, checks: write }
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -10,8 +10,25 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
         with: { path: Library, key: "Library-${{ hashFiles('Packages/packages-lock.json') }}", restore-keys: Library- }
+      # Unity 6000.7 only exists as the fourth generation of these images; the action would look for the third.
       - uses: game-ci/unity-builder@v4
         env: { UNITY_LICENSE: "${{ secrets.UNITY_LICENSE }}", UNITY_EMAIL: "${{ secrets.UNITY_EMAIL }}", UNITY_PASSWORD: "${{ secrets.UNITY_PASSWORD }}" }
-        with: { targetPlatform: Android, buildMethod: Travia.EditorTools.Build.Apk, allowDirtyBuild: true }
+        with: { targetPlatform: Android, buildMethod: Travia.EditorTools.Build.Apk, allowDirtyBuild: true, containerRegistryImageVersion: 4 }
       - uses: actions/upload-artifact@v4
         with: { name: Travia, path: Builds/Travia.apk }
+  # Plays the whole app in the real Unity. After the build, because one license works on one machine at a time.
+  play:
+    needs: apk
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: Library, key: "Library-${{ hashFiles('Packages/packages-lock.json') }}", restore-keys: Library- }
+      - uses: game-ci/unity-test-runner@v4
+        env: { UNITY_LICENSE: "${{ secrets.UNITY_LICENSE }}", UNITY_EMAIL: "${{ secrets.UNITY_EMAIL }}", UNITY_PASSWORD: "${{ secrets.UNITY_PASSWORD }}" }
+        with: { testMode: playmode, customImage: "unityci/editor:ubuntu-6000.7.1f1-android-4", customParameters: -buildTarget Android, coverageEnabled: false }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: Tests, path: "artifacts\nBuilds/Shots" }

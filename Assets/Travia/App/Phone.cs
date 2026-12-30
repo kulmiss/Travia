@@ -32,8 +32,19 @@ namespace Travia
         public static void Buzz(PlayerData d, bool strong) { if (d.buzz) Vibrate(strong ? 120 : 25, strong ? 200 : 110); }
 
         static bool _ready; static void Ready() { if (_ready) return; _ready = true; var a = NotificationCenterArgs.Default; a.AndroidChannelId = "maalinle"; a.AndroidChannelName = Words.T("bell.channel"); a.AndroidChannelDescription = Words.T("bell.channel"); a.AndroidSmallIcon = "travia_small"; a.PresentationOptions = NotificationPresentation.Alert | NotificationPresentation.Sound; NotificationCenter.Initialize(a); }
-        /// <summary>Asks once whether reminders are allowed (Android 13 and newer show a question).</summary>
-        public static void AskForReminders(PlayerData d) { if (d.bellAsked || !d.bell) return; d.bellAsked = true; if (Application.isEditor) return; try { Ready(); NotificationCenter.RequestPermission(); } catch (Exception e) { Debug.LogWarning("Reminder: " + e.Message); } }
+        /// <summary>Asks once whether reminders are allowed (Android 13 and newer show a question). When the player switches them on but Android would not ask any more, the settings of the phone open instead.</summary>
+        public static void AskForReminders(PlayerData d, bool switchedOn = false)
+        {
+            if (d.bellAsked || !d.bell) return; d.bellAsked = true; if (Application.isEditor) return; try
+            {
+                Ready();
+#if UNITY_ANDROID
+                var now = AndroidNotificationCenter.UserPermissionToPost; if (switchedOn && (now == PermissionStatus.NotificationsBlockedForApp || now == PermissionStatus.Denied && !AndroidNotificationCenter.ShouldShowPermissionToPostRationale)) { NotificationCenter.OpenNotificationSettings(); return; }
+#endif
+                NotificationCenter.RequestPermission();
+            }
+            catch (Exception e) { Debug.LogWarning("Reminder: " + e.Message); }
+        }
         /// <summary>Plans one reminder a day at seven in the evening, not today when today's quiz is done.</summary>
         public static void Remind(PlayerData d, int today)
         {
