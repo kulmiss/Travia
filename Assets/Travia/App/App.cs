@@ -21,7 +21,7 @@ namespace Travia
             DontDestroyOnLoad(gameObject); Application.targetFrameRate = 60; Input.backButtonLeavesApp = false;
             Words.Read(Resources.Load<TextAsset>("Text/qoraallo").text); Bank = QuestionBank.Read(Resources.Load<TextAsset>("Text/suaalo").text, Pictures.Names()); foreach (var p in Bank.Problems) Debug.LogWarning("suaalo.txt: " + p);
             P = new Progress(Load()); World = new GameObject("World").AddComponent<World>(); World.transform.SetParent(transform, false); World.Build(); World.Camel.Dress(P.D.outfit); Sound = gameObject.AddComponent<Sound>(); Sound.Set(P.D);
-            Doc = gameObject.AddComponent<UIDocument>(); Doc.panelSettings = Resources.Load<PanelSettings>("Ui/Panel"); Screens = new Screens(this, Doc.rootVisualElement); int saved = P.CheckStreak(Today); Screens.Start(); if (saved > 0) Screens.Toast(Words.T("streak.saved")); Save();
+            Doc = gameObject.AddComponent<UIDocument>(); Doc.panelSettings = Resources.Load<PanelSettings>("Ui/Panel"); Screens = new Screens(this, Doc.rootVisualElement); int saved = P.CheckStreak(Today); Screens.Start(); if (saved > 0) Screens.Toast(Words.T("streak.saved")); Save(); Phone.Remind(P.D, Today); // Android forgets the reminders when the app was stopped by force
         }
         // An action hears every keyboard, and also a press and release within one frame, as the back gesture sends them.
         InputAction _back; bool _goBack;

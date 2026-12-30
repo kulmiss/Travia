@@ -71,7 +71,7 @@ namespace Travia
         public void Hello() { Show("hello"); _back = Splash; W.ShowStage(new StageView { Focus = .56f, Size = .4f, Turn = -.45f, Mood = Mood.Wave }); _ui.Add(Gap(.35f)); _ui.Add(Text(T("guide.hello"), "say")); _ui.Add(Gap()); _ui.Add(Main(T("guide.start"), () => Play(Mode.Guide))); }
         public void Name()
         {
-            Show("name"); W.ShowStage(new StageView { Focus = .36f, Size = .38f, Mood = Mood.Cheer }); var f = Field(); _ui.Add(Gap()); _ui.Add(Panel(Text(T("name.title"), "q"), f, Main(T("name.start"), () => { D.name = Named(f); D.started = true; _app.Save(); Phone.AskForReminders(D); Phone.Remind(D, App.Today); Map(); })));
+            Show("name"); W.ShowStage(new StageView { Focus = .36f, Size = .38f, Mood = Mood.Cheer }); var f = Field(); _ui.Add(Gap()); _ui.Add(Panel(Text(T("name.title"), "q"), f, Main(T("name.start"), () => { D.name = Named(f); D.started = true; Phone.AskForReminders(D); _app.Save(); Phone.Remind(D, App.Today); Map(); })));
         }
         TextField Field() { var f = new TextField { maxLength = 14, value = D.name }; f.AddToClassList("name"); f.textEdition.placeholder = T("name.default"); return f; } static string Named(TextField f) { string n = Progress.CleanName(f.value); return n.Length > 0 ? n : T("name.default"); }
 
@@ -135,7 +135,9 @@ namespace Travia
         static void Shake(VisualElement b) { int n = 0; b.schedule.Execute(() => { n++; b.style.translate = n > 6 ? new StyleTranslate(StyleKeyword.Null) : new Translate(n % 2 == 0 ? 6 : -6, 0); }).Every(55).Until(() => n > 6); }
         void Fly(string s) { var l = Text(s, "fly"); _root.Add(l); l.schedule.Execute(() => l.AddToClassList("go")).StartingIn(30); l.schedule.Execute(() => l.RemoveFromHierarchy()).StartingIn(1000); }
         void Next() { if (S == null || !S.Locked) return; S.Next(); if (S.Finished) Finish(); else Quiz(); }
-        void Quit() { if (S == null || S.Finished) return; if (S.Mode == Mode.Guide) { S = null; Splash(); return; } if (S.Locked && (S.Lost || S.Total > 0 && S.Index + 1 >= S.Total)) { Next(); return; /* everything is answered, so there is nothing to give up */ } bool counts = S.Mode == Mode.Endless || S.Mode == Mode.Rush; Sheet(Text(T("quiz.quit"), "h1"), Text(T(counts ? "quiz.stop.info" : "quiz.quit.info"), "p sub"), Main(T("quiz.stay"), Close), Main(T("quiz.leave"), () => { if (counts && S != null && S.Score > 0) { S.Stop(); Finish(); return; } S = null; Map(); }, "w")); _over[0].AddToClassList("dark"); /* the clock stands still, so the question is hidden */ }
+        void Quit() { if (S == null || S.Finished) return; if (S.Mode == Mode.Guide) { S = null; Splash(); return; } if (S.Locked && (S.Lost || S.Total > 0 && S.Index + 1 >= S.Total)) { Next(); return; /* everything is answered, so there is nothing to give up */ } bool counts = S.Mode == Mode.Endless || S.Mode == Mode.Rush; Sheet(Text(T("quiz.quit"), "h1"), Text(T(counts ? "quiz.stop.info" : "quiz.quit.info"), "p sub"), Main(T("quiz.stay"), Close), Main(T("quiz.leave"), () => { if (counts && S != null && S.Score > 0) { S.Stop(); Finish(); return; } Leave(); }, "w")); _over[0].AddToClassList("dark"); /* the clock stands still, so the question is hidden */ }
+        /// <summary>Gives up a round. A daily quiz may have been left open over midnight, so the days in a row are looked at again.</summary>
+        void Leave() { S = null; int saved = P.CheckStreak(App.Today); _app.Save(); Phone.Remind(D, App.Today); Map(); if (saved > 0) Toast(T("streak.saved")); }
         /// <summary>The player comes back to the app, perhaps on another day.</summary>
         public void Returned()
         {

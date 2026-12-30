@@ -2,9 +2,7 @@ using System;
 using System.IO;
 using Travia.Core;
 using Unity.Notifications;
-#if UNITY_ANDROID
 using Unity.Notifications.Android;
-#endif
 using UnityEngine;
 
 namespace Travia
@@ -38,9 +36,7 @@ namespace Travia
             if (d.bellAsked || !d.bell) return; d.bellAsked = true; if (Application.isEditor) return; try
             {
                 Ready();
-#if UNITY_ANDROID
                 var now = AndroidNotificationCenter.UserPermissionToPost; if (switchedOn && (now == PermissionStatus.NotificationsBlockedForApp || now == PermissionStatus.Denied && !AndroidNotificationCenter.ShouldShowPermissionToPostRationale)) { NotificationCenter.OpenNotificationSettings(); return; }
-#endif
                 NotificationCenter.RequestPermission();
             }
             catch (Exception e) { Debug.LogWarning("Reminder: " + e.Message); }
@@ -50,7 +46,7 @@ namespace Travia
         {
             if (Application.isEditor) return; try
             {
-                Ready(); NotificationCenter.CancelAllScheduledNotifications(); NotificationCenter.CancelAllDeliveredNotifications(); if (!d.bell || !d.started) return; bool done = d.lastDay == today || d.lastDay == today + 1; /* the second one: flown west */ var at = DateTime.Today.AddDays(done ? d.lastDay + 1 - today : 0).AddHours(Hour); if (at <= DateTime.Now) at = at.AddDays(1);
+                Ready(); NotificationCenter.CancelAllScheduledNotifications(); NotificationCenter.CancelAllDeliveredNotifications(); foreach (int id in new[] { 1, 2 }) AndroidNotificationCenter.CancelScheduledNotification(id); /* by name, because after some days away Unity forgets the repeating one, and it would ring on although reminders are off */ if (!d.bell || !d.started) return; bool done = d.lastDay == today || d.lastDay == today + 1; /* the second one: flown west */ var at = DateTime.Today.AddDays(done ? d.lastDay + 1 - today : 0).AddHours(Hour); if (at <= DateTime.Now) at = at.AddDays(1);
                 // Android may bring a repeating reminder many hours late, but a single one within about an hour. So the next one is single, and the others follow if the game stays closed.
                 // NotificationDateTimeSchedule would forget the date of a repeating one and ring today, so this uses the Android part directly.
                 void Bell(int id, DateTime day, TimeSpan? again) => AndroidNotificationCenter.SendNotificationWithExplicitID(new AndroidNotification { Title = Words.T("bell.title"), Text = Words.T("bell.text"), SmallIcon = "travia_small", FireTime = day, RepeatInterval = again }, "maalinle", id);

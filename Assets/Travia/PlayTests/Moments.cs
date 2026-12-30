@@ -30,6 +30,12 @@ namespace Travia.PlayTests
             yield return PlayAll(Mode.Daily, 0, true); _app.Screens.Daily(); yield return null; Assert.IsTrue(Has(Words.T("daily.done"))); _day = _day.AddDays(1); yield return null; yield return null; Assert.AreEqual("daily", Now); Assert.IsFalse(Has(Words.T("daily.done")), "The daily screen still shows yesterday");
         }
 
+        [UnityTest] public IEnumerator ADailyQuizGivenUpOnAnotherDayEndsTheRow()
+        {
+            Begin(); var d = _app.P.D; d.streak = 4; d.lastDay = App.Today - 1; _app.Screens.Play(Mode.Daily); yield return null; yield return Answer(true); _day = _day.AddDays(1); _app.Screens.Returned(); _app.Screens.Back(); yield return Wait(.4f); Press(Words.T("quiz.leave")); yield return null;
+            Assert.AreEqual("map", Now); Assert.AreEqual(0, d.streak, "A day was missed, but the map still shows the old row");
+        }
+
         [UnityTest] public IEnumerator TheEndOfTheJourneyCanBeRead()
         {
             Begin(); var d = _app.P.D; d.level = 29; while (d.stars.Count < 29) d.stars.Add(3); d.xp = 150; yield return PlayAll(Mode.Level, 29, true); Assert.AreEqual("done", Now); Assert.AreEqual(Words.T("level.finished"), Message.text);
