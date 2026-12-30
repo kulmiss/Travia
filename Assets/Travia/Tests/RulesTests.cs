@@ -122,5 +122,45 @@ namespace Travia.Tests
         [Test] public void OddHeadingsNeverStopTheGame() { foreach (var h in new[] { "-1", "+2", "7", "", "Dhaqann" }) { var b = QuestionBank.Read("== " + h + " ==\n* A\n+ Run\n- Been\n== Islaam ==\n* B\n+ Run\n- Been"); Assert.AreEqual(1, b.All.Count, h); Assert.AreEqual(2, b.Problems.Count, h); } }
         [Test] public void DamagedSaveIsRepaired() { var p = new Progress(new PlayerData { level = 99, coins = -5, stars = null, own = null, outfit = "x", name = null }); Assert.AreEqual(30, p.D.level); Assert.AreEqual(0, p.D.coins); Assert.AreEqual("none", p.D.outfit); Assert.AreEqual(30, p.D.stars.Count); }
         [TestCase("  Hodan ", "Hodan")] [TestCase("<b>Ali</b>", "bAli/b")] [TestCase("abcdefghijklmnopqrs", "abcdefghijklmn")] [TestCase(null, "")] [TestCase("< >", "")] [TestCase("< Ali >", "Ali")] [TestCase("\u200B\u200E", "")] public void NamesAreCleaned(string a, string b) => Assert.AreEqual(b, Progress.CleanName(a));
+
+        // ---------- found by breaking the rules on purpose: these changes went unnoticed before ----------
+        [Test] public void ANewPlayerHasEverythingSwitchedOn() { var d = new PlayerData(); Assert.IsTrue(d.sound && d.music && d.buzz && d.bell); Assert.IsFalse(d.bellAsked); }
+        [TestCase(7, "")] [TestCase(8, "coast")] [TestCase(14, "coast")] [TestCase(15, "coast desert")] [TestCase(23, "coast desert city")] [TestCase(29, "coast desert city")] [TestCase(30, "coast desert city country")]
+        public void ARegionBadgeComesWithItsLastLevel(int level, string badges) { var p = new Progress(new PlayerData { level = level }); var got = p.NewBadges().Select(b => b.Id).Where(b => badges.Contains(b) || b == "coast" || b == "desert" || b == "city" || b == "country"); Assert.AreEqual(badges, string.Join(" ", got)); }
+        [Test] public void ABadgeNeverShowsMoreThanItsGoal() { foreach (var b in Progress.Badges) { Assert.AreEqual(0, b.Now(new PlayerData()), b.Id); Assert.LessOrEqual(b.Now(new PlayerData { level = 30, bestStreak = 999, right = 9999, bestRush = 99, bestEndless = 999, perfect = 99, stars = new List<int> { 3 } }), b.Goal); } }
+        [TestCase(Mode.Rush)] [TestCase(Mode.Endless)] public void OnlyABetterRoundIsARecord(Mode mode)
+        {
+            var p = new Progress(new PlayerData()); RoundResult Round(int right) { var s = new Session(mode, Bank(), 5); for (int i = 0; i < right; i++) Right(s); s.Stop(); return p.Finish(s, 10); }
+            Assert.IsTrue(Round(4).Record); Assert.IsFalse(Round(4).Record); Assert.IsFalse(Round(2).Record); var r = Round(5); Assert.IsTrue(r.Record && r.Won); Assert.AreEqual(10, r.Coins); Assert.AreEqual(5, mode == Mode.Rush ? p.D.bestRush : p.D.bestEndless); Assert.AreEqual(4, p.D.played); Assert.AreEqual(15, p.D.right);
+        }
+        [Test] public void PlayingTheDailyQuizAgainGivesNothing()
+        {
+            var p = new Progress(new PlayerData()); Day(p, 10); int coins = p.D.coins, xp = p.D.xp, right = p.D.right; Assert.AreEqual(5, right); var s = new Session(Mode.Daily, Bank(), 5, 0, 10); while (!s.Finished) Right(s); var r = p.Finish(s, 10);
+            Assert.IsTrue(r.AlreadyDone); Assert.IsFalse(r.LevelUp); Assert.AreEqual((coins, xp, right, 1), (p.D.coins, p.D.xp, p.D.right, p.D.streak));
+        }
+        [TestCase(Helper.Half, 30)] [TestCase(Helper.Time, 20)] [TestCase(Helper.Skip, 40)] public void TheLastCoinsBuyAHelper(Helper h, int price)
+        {
+            Session New() { var s = new Session(Mode.Endless, Bank(), 5); while (s.Now.TrueFalse) Right(s); return s; } Assert.AreEqual(price, Session.Price(h)); var poor = new Progress(new PlayerData { coins = price - 1 }); Assert.IsFalse(poor.Use(New(), h)); Assert.AreEqual(price - 1, poor.D.coins);
+            var p = new Progress(new PlayerData { coins = price }); Assert.IsTrue(p.Use(New(), h)); Assert.AreEqual(0, p.D.coins);
+        }
+        [Test] public void HelpersDoWhatTheySay()
+        {
+            for (int seed = 0; seed < 50; seed++)
+            {
+                var s = new Session(Mode.Endless, Bank(), seed); while (s.Now.TrueFalse) Right(s); Assert.IsTrue(s.Use(Helper.Half)); Assert.AreEqual(2, s.Gone.Distinct().Count()); Assert.That(s.Gone.All(i => i >= 0 && i < 4 && i != s.RightIndex)); Assert.IsFalse(s.Use(Helper.Half));
+                s.Tick(3); Assert.IsTrue(s.Use(Helper.Time)); Assert.AreEqual(27, s.Left, .001f); Assert.AreEqual(27, s.Max, .001f); s.Tick(20); Assert.AreEqual(27, s.Max, .001f);
+            }
+        }
+        [Test] public void ALongRushNeverAsksTheSameQuestionTwiceInARow() { for (int seed = 0; seed < 50; seed++) { var s = new Session(Mode.Rush, Bank(1), seed); for (int i = 0; i < 40; i++) { var was = s.Now; Right(s); Assert.AreNotSame(was, s.Now, seed + " " + i); } } }
+        [Test] public void AnUnansweredQuestionStays() { var s = new Session(Mode.Level, Bank(), 5); var q = s.Now; s.Next(); Assert.AreSame(q, s.Now); Assert.AreEqual(0, s.Index); }
+        [Test] public void AGoodSaveIsNotChanged() { var p = new Progress(new PlayerData { level = 30, xp = 777, streak = 4, bestStreak = 9, stars = Enumerable.Repeat(2, 34).ToList() }); Assert.AreEqual((777, 4, 9, 30, 60), (p.D.xp, p.D.streak, p.D.bestStreak, p.D.stars.Count, p.TotalStars)); Assert.AreEqual(6, new Progress(new PlayerData { streak = 6 }).D.bestStreak); }
+        [Test] public void TheListOfDaysStaysShort() { var p = new Progress(new PlayerData()); for (int d = 1; d <= 70; d++) Day(p, d); Assert.AreEqual(60, p.D.days.Count); Assert.AreEqual(11, p.D.days[0]); Assert.AreEqual(70, p.D.streak); }
+        [Test] public void ASlowClockDoesNotOpenTheDailyQuizAgain() { var p = new Progress(new PlayerData()); Day(p, 2501); p.CheckStreak(2498); p.CheckStreak(2501); Assert.IsTrue(p.DoneToday(2501)); Assert.AreEqual(1, p.D.streak); }
+        [Test] public void ALevelWithFewQuestionsIsFilledUp() { for (int level = 0; level < 30; level++) { var l = Journey.ForLevel(Bank(12), level, new Rng(level)); Assert.AreEqual(10, l.Distinct().Count()); Assert.AreEqual(10, l.Count); } Assert.AreEqual(3, Journey.RegionOf(99).Index); }
+        [Test] public void TheFirstQuestionsAreTheEasyOnes() { var l = Journey.ForGuide(QuestionBank.Read("== Islaam ==\n* A\n+ Run\n- Been\n* B\n+ x\n- y\n- z\n- w\n== Juqraafi ==\n* C\n+ x\n- y\n- z\n- w\n@ aqal\n* D\n+ x\n- y\n- z\n- w\n== Adduunka ==\n* E\n+ x\n- y\n- z\n- w\n* F\n+ Run\n- Been")); Assert.AreEqual("B D F", string.Join(" ", l.Select(q => q.Text))); }
+        [Test] public void TheRightButtonIsTheRightAnswer() { int tf = 0; for (int seed = 0; seed < 100; seed++) { var s = new Session(Mode.Endless, Bank(), seed); for (int i = 0; i < 10; i++) { Assert.AreEqual(s.Now.Right, s.Shown[s.RightIndex]); if (s.Now.TrueFalse) { tf++; Assert.AreEqual(new[] { "Run", "Been" }, s.Shown); } Right(s); } } Assert.Greater(tf, 50); }
+        [Test] public void NoSaverIsUsedWithoutARow() { var p = new Progress(new PlayerData { savers = 5, lastDay = 10 }); Assert.AreEqual(0, p.CheckStreak(13)); Assert.AreEqual(5, p.D.savers); p = new Progress(new PlayerData { savers = 5, streak = 3 }); Assert.AreEqual(0, p.CheckStreak(3)); Assert.AreEqual(5, p.D.savers); }
+        [Test] public void ADayHasFiveQuestionsEvenFromASmallFile() { for (int day = 0; day < 40; day++) Assert.AreEqual(5, Journey.ForDay(QuestionBank.Read("== Islaam ==\n" + string.Concat(Enumerable.Range(0, 5).Select(i => "* Q" + i + "\n+ Run\n- Been\n"))), day).Distinct().Count()); }
+        [Test] public void HeadingsMayBeWrittenSmall() { var b = QuestionBank.Read("== islaam ==\n* A\n+ Run\n- Been\n\nhello\n\n* B\n+ Been\n- Maya\n"); Assert.AreEqual(1, b.All.Count); Assert.AreEqual(Subject.Islaam, b.All[0].Subject); Assert.That(b.Problems.Any(p => p.StartsWith("Line 6:"))); Assert.That(b.Problems.Any(p => p.StartsWith("Line 8:"))); }
     }
 }
