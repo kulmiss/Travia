@@ -38,6 +38,13 @@ namespace Travia.PlayTests
             Assert.AreEqual("map", Now); Assert.AreEqual(0, d.streak, "A day was missed, but the map still shows the old row");
         }
 
+        [UnityTest] public IEnumerator TheNameStaysWhenBackClosesTheKeyboard()
+        {
+            Begin(); _app.Screens.Name(); yield return Wait(.5f); var f = Root.Q<TextField>(); f.Focus(); yield return Wait(.3f); f.value = "Cabdi"; yield return Wait(.3f);
+            f.value = ""; f.Blur(); /* what Unity does when the keyboard is cancelled */ yield return Wait(.3f); Assert.AreEqual("Cabdi", f.value);
+            f.Focus(); yield return Wait(.3f); f.value = ""; yield return Wait(.3f); f.Blur(); yield return Wait(.3f); Assert.AreEqual("", f.value, "A name that the player deleted came back"); f.Focus(); yield return Wait(.3f); f.value = "Cabd"; yield return Wait(.3f); f.value = "Cabdi"; f.Blur(); yield return Wait(.3f); Assert.AreEqual("Cabdi", f.value, "The last letter got lost");
+        }
+
         [UnityTest] public IEnumerator TheNameIsTypedAboveTheKeyboard()
         {
             Begin(); _app.Screens.Name(); yield return Wait(.5f); var f = Root.Q<TextField>(); var part = f.parent; f.Focus(); yield return Wait(.6f); Assert.IsTrue(part.ClassListContains("typing"), "The keyboard covers the name"); Assert.Less(f.worldBound.yMax, Root.layout.height * .5f);
