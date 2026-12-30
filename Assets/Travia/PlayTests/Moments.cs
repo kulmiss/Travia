@@ -36,6 +36,12 @@ namespace Travia.PlayTests
             Assert.AreEqual("map", Now); Assert.AreEqual(0, d.streak, "A day was missed, but the map still shows the old row");
         }
 
+        [UnityTest] public IEnumerator TheNameIsTypedAboveTheKeyboard()
+        {
+            Begin(); _app.Screens.Name(); yield return Wait(.5f); var f = Root.Q<TextField>(); var part = f.parent; f.Focus(); yield return Wait(.6f); Assert.IsTrue(part.ClassListContains("typing"), "The keyboard covers the name"); Assert.Less(f.worldBound.yMax, Root.layout.height * .5f);
+            f.Blur(); yield return Wait(.1f); Assert.IsTrue(part.ClassListContains("typing"), "The button slips away under the finger"); yield return Wait(.6f); Assert.IsFalse(part.ClassListContains("typing"));
+        }
+
         [UnityTest] public IEnumerator TheEndOfTheJourneyCanBeRead()
         {
             Begin(); var d = _app.P.D; d.level = 29; while (d.stars.Count < 29) d.stars.Add(3); d.xp = 150; yield return PlayAll(Mode.Level, 29, true); Assert.AreEqual("done", Now); Assert.AreEqual(Words.T("level.finished"), Message.text);
